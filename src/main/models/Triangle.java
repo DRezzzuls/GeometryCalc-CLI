@@ -53,6 +53,21 @@ public class Triangle extends Shape implements Polygonal {
 	}
 	
 	
+	// Проверка валидности треугольника
+	protected void validTriangle(double aSide, double bSide, double cSide) {
+		if ((aSide + bSide < cSide) || (aSide + cSide < bSide) || (bSide + cSide < aSide)) {
+			throw new IllegalArgumentException("Заданный треугольник не может существовать!");
+		}
+	}
+	
+	// Проверка на значения > 0;
+	protected void validAboveZero(double aSide, double bSide, double cSide) {
+		if (aSide < 0 || bSide < 0 || cSide < 0) {
+			throw new IllegalArgumentException("Стороны треугольника не могут быть отрицательными!");
+		}
+	}
+	
+		
 	// Расчет площади
 	@Override 
 	public double area() {
