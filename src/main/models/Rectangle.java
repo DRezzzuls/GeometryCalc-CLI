@@ -1,6 +1,5 @@
 package main.models;
 
-import main.utils.Polygonal;
 
 /* Класс Rectangle родительский абстрактный класс Shape.
  * 1) Использует методы родительского класса для расчетов.
@@ -9,7 +8,7 @@ import main.utils.Polygonal;
  * с указанием формул, параметров, учавствующих в расчетах, результат расчетов.
  */
 
-public class Rectangle extends Shape implements Polygonal {
+public class Rectangle extends Shape {
 	
 	// Сторона a
 	private double aSide;
@@ -79,68 +78,5 @@ public class Rectangle extends Shape implements Polygonal {
 	// Расчет вписанной окружности (только для квадрата)
 	public double inscribeCircle() {
 		return this.aSide / 2;
-	}
-	
-
-	// Форматированный вывод параметров фигуры
-	@Override
-	public void info() {
-		System.out.printf(
-			"\n----------------------------------------\n" +
-			"Параметры прямоугольника: a = %.2f, b = %.2f\n" +
-			"----------------------------------------\n\n", 
-			this.getSideA(), this.getSideB()
-		);
-	}
-	
-	// Форматированный вывод расчетов площади
-	@Override
-	public void areaInfo() {
-		System.out.printf(
-			"\nПлощадь:\n" +
-			"S = a * b = %.2f * %.2f = %.2f\n", 
-			this.getSideA(), this.getSideB(), this.area()
-		);
-	}
-
-	// Форматированный вывод расчетов периметра	
-	@Override
-	public void perimeterInfo() {
-		System.out.printf(
-			"\nПериметр:\n" +
-			"P = 2(a + b) = 2(%.2f + %.2f) = %.2f\n", 
-			this.getSideA(), this.getSideB(), this.perimeter()
-		);
-	}
-	
-	// Форматированный вывод расчетов диагонали
-	@Override
-	public void diagonalInfo() {
-		System.out.printf(
-			"\nДиагональ:\n" +
-			"d = sqrt(a^2 + b^2) = sqrt(%.2f^2 + %.2f^2) = %.2f\n", 
-			this.getSideA(), this.getSideB(), this.diagonal()
-		);
-	}
-	
-	// Форматированный вывод расчетов описанной окружности
-	@Override
-	public void circumscribeCircleInfo() {
-		System.out.printf(
-			"\nОписанная окружность:\n" + 
-			"C = PI * d = PI * %.2f = %.2f\n",
-			this.diagonal(), this.circumscribeCircle()
-		);
-	}
-	
-	// Форматированный вывод расчетов вписанной окружности
-	@Override
-	public void inscribeCircleInfo() {
-		this.validQuadrate(getSideB(), getSideA());	
-		System.out.printf(
-			"\nВписанная окружность:\n" +
-			"R = a / 2 = a / %.2f = %.2f\n",
-			this.getSideA(), this.inscribeCircle()
-		);
 	}
 }

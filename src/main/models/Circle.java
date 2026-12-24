@@ -1,6 +1,5 @@
 package main.models;
 
-import main.utils.Curvilinear;
 
 /* Класс Circle родительский абстрактный класс Shape.
  * 1) Использует методы родительского класса для расчетов.
