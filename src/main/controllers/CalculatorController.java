@@ -5,7 +5,8 @@ import main.models.*;
 import main.views.*;
 
 
-/* Контроллер приложения
+/* Контроллер вычислений
+ * 
  */
 
 public class CalculatorController {

@@ -1,5 +1,6 @@
 package main;
 
+import main.controllers.ApplicationController;
 import main.controllers.CalculatorController;
 import main.enums.StateEnum;
 import main.utils.InputProvider;
@@ -14,12 +15,14 @@ import main.utils.InputProvider;
  */
 
 public class App {
+	private InputProvider input;
+	private ApplicationController applicationController = new ApplicationController(input);
+	private CalculatorController calculatorController = new CalculatorController(input);
 	
 	public static StateEnum currentState;
 	
 	public static void main(String[] args) {
-		InputProvider input = new InputProvider();
-		CalculatorController calculatorController = new CalculatorController(input);
+		
 		currentState = StateEnum.RUN;
 		
 		while (currentState != StateEnum.TERMINATED) {
