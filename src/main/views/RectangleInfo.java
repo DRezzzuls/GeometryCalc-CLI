@@ -1,11 +1,10 @@
 package main.views;
 
-import main.utils.Polygonal;
 
-public class RectangleInfo implements Polygonal {
+
+public class RectangleInfo {
 	
 	// Форматированный вывод параметров фигуры
-	@Override
 	public void info(double aSide, double bSide) {
 		System.out.printf(
 			"\n----------------------------------------\n" +
@@ -16,7 +15,6 @@ public class RectangleInfo implements Polygonal {
 	}
 	
 	// Форматированный вывод расчетов площади
-	@Override
 	public void areaInfo(double aSide, double bSide, double area) {
 		System.out.printf(
 			"\nПлощадь:\n" +
@@ -26,7 +24,6 @@ public class RectangleInfo implements Polygonal {
 	}
 
 	// Форматированный вывод расчетов периметра
-	@Override
 	public void perimeterInfo(double aSide, double bSide, double perimeter) {
 		System.out.printf(
 			"\nПериметр:\n" +

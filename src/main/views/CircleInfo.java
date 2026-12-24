@@ -1,17 +1,14 @@
 package main.views;
 
-import main.utils.Curvilinear;
-
 
 /* Класс CircleInfo является CLI-представлением 
  * по расчитанным параметрам окружностей.
  * 
  */
 
-public class CircleInfo implements Curvilinear{
+public class CircleInfo {
 
 	// Форматированный вывод параметров фигуры
-	@Override
 	public void info(double radius) {
 		System.out.printf(
 			"\n----------------------------------------\n" +
@@ -22,7 +19,6 @@ public class CircleInfo implements Curvilinear{
 	}
 
 	// Форматированный вывод расчетов площади
-	@Override
 	public void areaInfo(double radius, double area) {
 		System.out.printf(
 			"\nПлощадь:\n" +
@@ -32,7 +28,6 @@ public class CircleInfo implements Curvilinear{
 	}
 	
 	// Форматированный вывод расчетов длинны
-	@Override
 	public void lengthCircleInfo(double radius, double length) {
 		System.out.printf(
 			"\nДлинна окружности:\n" +
@@ -42,7 +37,6 @@ public class CircleInfo implements Curvilinear{
 	}
 	
 	// Форматированный вывод расчетов диаметра
-	@Override
 	public void diameterInfo(double radius, double diameter) {
 		System.out.printf(
 			"\nДиаметр:\n" +
