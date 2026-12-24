@@ -8,4 +8,11 @@ package main.utils;
 
 public interface Inputable {
 	
+	public int inputInt();
+	
+	public double inputDouble();
+
+	public boolean hasInputAccept();
+	
+	public void terminate();
 }
