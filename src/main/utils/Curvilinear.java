@@ -8,14 +8,14 @@ package main.utils;
 public interface Curvilinear {
 
 	// Форматированный вывод параметров фигуры
-	public void info();
+	public void info(double radius);
 
 	// Форматированный вывод расчетов площади
-	public void areaInfo();
+	public void areaInfo(double radius, double area);
 	
 	// Форматированный вывод расчетов длинны
-	public void lengthCircleInfo();
+	public void lengthCircleInfo(double radius, double length);
 	
 	// Форматированный вывод расчетов диаметра
-	public void diameterInfo();
+	public void diameterInfo(double radius, double diameter);
 }
