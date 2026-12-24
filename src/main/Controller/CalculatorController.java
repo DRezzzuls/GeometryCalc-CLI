@@ -59,9 +59,9 @@ public class CalculatorController {
 		
 		int choice = input.inputInt();
 		switch (choice) {
-			case 1: { triangleInfo.perimeterInfo(); break; }
-			case 2: { triangleInfo.areaInfo(); break; }
-			case 3: { triangleInfo.circumScribeInfo(); break; }
+			case 1: { triangleInfo.perimeterInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.perimeter());; break; }
+			case 2: { triangleInfo.areaInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.seimPerimeter(), triangle.area()); break; }
+			case 3: { triangleInfo.circumscribeCircleInfo(triangle.radiusCircumscribeCircle(), triangle.lengthCircumscribeCircle()); break; }
 			case 4: { return StateEnum.TRIANGLE_PAGE; }
 			case 5: { return StateEnum.MAIN_MENU_PAGE; }
 			default: { return; }
@@ -74,9 +74,9 @@ public class CalculatorController {
 		
 		int choice = input.inputInt();
 		switch (choice) {
-			case 1: { circleInfo.lengthCircleInfo(); break; }
-			case 2: { circleInfo.areaInfo(); break; }
-			case 3: { circleInfo.diameterInfo(); break; }
+			case 1: { circleInfo.lengthCircleInfo(circle.getRadius(), circle.lengthCircle()); break; }
+			case 2: { circleInfo.areaInfo(circle.radius(), circle.area());; break; }
+			case 3: { circleInfo.diameterInfo(circle.getRadius(), circle.diamerer());; break; }
 			case 4: { return StateEnum.CIRCLE_PAGE; }
 			case 5: { return StateEnum.MAIN_MENU_PAGE; }
 			default: { return; }
