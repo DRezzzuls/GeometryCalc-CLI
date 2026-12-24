@@ -47,4 +47,46 @@ public class Circle extends Shape implements Curvilinear {
 	public double diamerer() {
 		 return 2 * radius;
 	}
+
+	
+	@Override
+	// Форматированный вывод параметров фигуры
+	public void info() {
+		System.out.printf(
+			"\n----------------------------------------\n" +
+			"Параметры окружности: R = %.2f\n" +
+			"----------------------------------------\n\n", 
+			this.getRadius()
+		);
+	}
+
+	// Форматированный вывод расчетов площади
+	@Override
+	public void areaInfo() {
+		System.out.printf(
+			"\nПлощадь:\n" +
+			"S = PI * r ^ 2 = 3.14 * %.2f ^ 2 = %.2f\n", 
+			this.getRadius(), this.area()
+		);
+	}
+	
+	// Форматированный вывод расчетов длинны
+	@Override
+	public void lengthCircleInfo() {
+		System.out.printf(
+			"\nДлинна окружности:\n" +
+			"С = 2 * PI * r = 2 * 3.14 * %.2f = %.2f\n", 
+			this.getRadius(), this.lengthCircle()
+		);
+	}
+	
+	// Форматированный вывод расчетов диаметра
+	@Override
+	public void diameterInfo() {
+		System.out.printf(
+			"\nДиаметр:\n" +
+			"d = 2 * r = 2 * %.2f = %.2f\n", 
+			this.getRadius(), this.diamerer()
+		);
+	}
 }

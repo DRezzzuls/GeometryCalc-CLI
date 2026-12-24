@@ -18,6 +18,21 @@ public class Rectangle extends Shape implements Polygonal {
 	private double bSide;	
 	
 	
+	// Проверка равенства сторон (нужно для квадрата)
+	protected void validQuadrate(double aSide, double bSide) {
+		if (aSide != bSide) {
+			throw new IllegalArgumentException("Стороны прямоугольника не равны!\n");
+		}
+	}
+	
+	// Валидация отризательных параметров
+	protected void validAboveZero(double aSide, double bSide) {
+		if (aSide < 0 || bSide < 0) {
+			throw new IllegalArgumentException("Стороны прямоугольника не могут быть отрицательными!");
+		}
+	}
+	
+	
 	// Присвоить стороне a значение  
 	public void setSideA(double aSide) {
 		this.aSide = aSide;
