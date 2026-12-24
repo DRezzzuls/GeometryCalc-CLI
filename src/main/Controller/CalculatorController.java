@@ -27,27 +27,20 @@ public class CalculatorController {
 	
 	
 	public void calculateRectangle() {
+		System.out.print("Введите длину стороны прямоугольника a: ");
+		rectangle.setSideA(input.inputDouble());
+		
+		System.out.print("Введите ширину стороны прямоугольника b: ");
+		rectangle.setSideB(input.inputDouble());
+		
+		
 		int choice = input.inputInt();
 		switch (choice) {
-			case 1: { rectangleInfo.perimeterInfo(); break; }
-			case 2: { rectangleInfo.areaInfo(); break; }
-			case 3: { rectangleInfo.diagonalInfo(); break; }
-			case 4: { rectangleInfo.circumscribeCircleInfo(); break; }
-			case 5: { rectangleInfo.inscribeCircleInfo(); break; }
-			case 6: { return StateEnum.RECTANGLE_PAGE; }
-			case 7: { return StateEnum.MAIN_MENU_PAGE; }
-			default: { return; }
-		}
-	}
-	
-	public void calculateQuadrate() {
-		int choice = input.inputInt();
-		switch (choice) {
-			case 1: { rectangleInfo.perimeterInfo(); break; }
-			case 2: { rectangleInfo.areaInfo(); break; }
-			case 3: { rectangleInfo.diagonalInfo(); break; }
-			case 4: { rectangleInfo.circumscribeCircleInfo(); break; }
-			case 5: { rectangleInfo.inscribeCircleInfo(); break; }
+			case 1: { rectangleInfo.perimeterInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.perimeter()); break; }
+			case 2: { rectangleInfo.areaInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.area()); break; }
+			case 3: { rectangleInfo.diagonalInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.diagonal());; break; }
+			case 4: { rectangleInfo.circumscribeCircleInfo(rectangle.diagonal(), rectangle.circumscribeCircle());; break; }
+			case 5: { rectangleInfo.inscribeCircleInfo(rectangle.getSideA(), rectangle.inscribeCircle());; break; }
 			case 6: { return StateEnum.RECTANGLE_PAGE; }
 			case 7: { return StateEnum.MAIN_MENU_PAGE; }
 			default: { return; }
@@ -55,6 +48,15 @@ public class CalculatorController {
 	}
 	
 	public void calculateTriangle() {
+		System.out.print("Введите длину стороны треугольника a: ");
+		triangle.setSideA(input.inputDouble());
+		
+		System.out.print("Введите ширину стороны треугольника b: ");
+		triangle.setSideB(input.inputDouble());
+		
+		System.out.print("Введите ширину стороны треугольника с: ");
+		triangle.setSideC(input.inputDouble());
+		
 		int choice = input.inputInt();
 		switch (choice) {
 			case 1: { triangleInfo.perimeterInfo(); break; }
@@ -63,11 +65,13 @@ public class CalculatorController {
 			case 4: { return StateEnum.TRIANGLE_PAGE; }
 			case 5: { return StateEnum.MAIN_MENU_PAGE; }
 			default: { return; }
-	}
 		}
 	}
 	
 	public void calculateCircle() {
+		System.out.print("Введите радиус окружности: ");
+		circle.setRadius(input.inputDouble());
+		
 		int choice = input.inputInt();
 		switch (choice) {
 			case 1: { circleInfo.lengthCircleInfo(); break; }
