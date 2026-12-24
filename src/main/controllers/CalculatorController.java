@@ -1,7 +1,6 @@
 package main.controllers;
 
 import main.utils.InputProvider;
-import main.enums.StateEnum;
 import main.models.*;
 import main.views.*;
 
@@ -33,6 +32,7 @@ public class CalculatorController {
 		System.out.print("Введите ширину стороны прямоугольника b: ");
 		rectangle.setSideB(input.inputDouble());
 		
+		rectangleInfo.calculateMenu();
 		
 		int choice = input.inputInt();
 		switch (choice) {
@@ -41,8 +41,8 @@ public class CalculatorController {
 			case 3: { rectangleInfo.diagonalInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.diagonal()); break; }
 			case 4: { rectangleInfo.circumscribeCircleInfo(rectangle.diagonal(), rectangle.circumscribeCircle()); break; }
 			case 5: { rectangleInfo.inscribeCircleInfo(rectangle.getSideA(), rectangle.inscribeCircle()); break; }
-			case 6: { return StateEnum.RECTANGLE_PAGE; }
-			case 7: { return StateEnum.MAIN_MENU_PAGE; }
+			case 6: { calculateRectangle(); }
+			case 7: { return; }
 			default: { return; }
 		}
 	}
@@ -57,13 +57,15 @@ public class CalculatorController {
 		System.out.print("Введите ширину стороны треугольника с: ");
 		triangle.setSideC(input.inputDouble());
 		
+		triangleInfo.calculateMenu();
+		
 		int choice = input.inputInt();
 		switch (choice) {
 			case 1: { triangleInfo.perimeterInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.perimeter()); break; }
 			case 2: { triangleInfo.areaInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.seimPerimeter(), triangle.area()); break; }
 			case 3: { triangleInfo.circumscribeCircleInfo(triangle.radiusCircumscribeCircle(), triangle.lengthCircumscribeCircle()); break; }
-			case 4: { return StateEnum.TRIANGLE_PAGE; }
-			case 5: { return StateEnum.MAIN_MENU_PAGE; }
+			case 4: { calculateTriangle(); }
+			case 5: { return; }
 			default: { return; }
 		}
 	}
@@ -72,13 +74,15 @@ public class CalculatorController {
 		System.out.print("Введите радиус окружности: ");
 		circle.setRadius(input.inputDouble());
 		
+		circleInfo.calculateMenu();
+		
 		int choice = input.inputInt();
 		switch (choice) {
 			case 1: { circleInfo.lengthCircleInfo(circle.getRadius(), circle.lengthCircle()); break; }
 			case 2: { circleInfo.areaInfo(circle.getRadius(), circle.area()); break; }
 			case 3: { circleInfo.diameterInfo(circle.getRadius(), circle.diamerer()); break; }
-			case 4: { return StateEnum.CIRCLE_PAGE; }
-			case 5: { return StateEnum.MAIN_MENU_PAGE; }
+			case 4: { calculateCircle(); }
+			case 5: { return; }
 			default: { return; }
 		}
 	}
