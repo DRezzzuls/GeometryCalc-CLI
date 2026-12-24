@@ -1,5 +1,6 @@
 package main.models;
 
+import main.utils.Curvilinear;
 
 /* Класс Circle родительский абстрактный класс Shape.
  * 1) Использует методы родительского класса для расчетов.
@@ -8,7 +9,7 @@ package main.models;
  * с указанием формул, параметров, учавствующих в расчетах, результат расчетов.
  */
 
-public class Circle extends Shape{
+public class Circle extends Shape implements Curvilinear {
 	
 	// Радиус окружности
 	private double radius;

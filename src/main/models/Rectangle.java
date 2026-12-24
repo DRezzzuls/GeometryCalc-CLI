@@ -1,5 +1,6 @@
 package main.models;
 
+import main.utils.Polygonal;
 
 /* Класс Rectangle родительский абстрактный класс Shape.
  * 1) Использует методы родительского класса для расчетов.
@@ -8,7 +9,7 @@ package main.models;
  * с указанием формул, параметров, учавствующих в расчетах, результат расчетов.
  */
 
-public class Rectangle extends Shape {
+public class Rectangle extends Shape implements Polygonal {
 	
 	// Сторона a
 	private double aSide;

@@ -1,5 +1,6 @@
 package main.models;
 
+import main.utils.Polygonal;
 
 /* Класс Triangle родительский абстрактный класс Shape.
  * 1) Использует методы родительского класса для расчетов.
@@ -8,7 +9,7 @@ package main.models;
  * с указанием формул, параметров, участвующих в расчетах, результат расчетов.
  */
 
-public class Triangle extends Shape{
+public class Triangle extends Shape implements Polygonal {
 	
 	// Сторона a
 	private double aSide;
