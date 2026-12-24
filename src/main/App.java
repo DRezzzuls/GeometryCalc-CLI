@@ -1,6 +1,7 @@
 package main;
 
 import main.enums.StateEnum;
+import main.utils.InputProvider;
 
 /* Точка входа в приложение.
  * 1) Создает экземпляр класса InputProvider (обертка вокруг объекта потока Scanner).
@@ -16,6 +17,10 @@ public class App {
 	public static StateEnum currentState;
 	
 	public static void main(String[] args) {
+		InputProvider input = new InputProvider();
+		
+		currentState = StateEnum.RUN;
+		
 		while (currentState != StateEnum.TERMINATED) {
 			switch (currentState) {
 				case StateEnum.RUN: {}
@@ -31,5 +36,8 @@ public class App {
 				default: {}
 			}
 		}
+		
+		System.out.println("Выполнение программы завершено.");
+		input.terminate();
 	}
 }
