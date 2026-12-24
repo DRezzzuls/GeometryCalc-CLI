@@ -1,6 +1,5 @@
 package main.models;
 
-import main.utils.Polygonal;
 
 /* Класс Triangle родительский абстрактный класс Shape.
  * 1) Использует методы родительского класса для расчетов.
@@ -9,7 +8,7 @@ import main.utils.Polygonal;
  * с указанием формул, параметров, участвующих в расчетах, результат расчетов.
  */
 
-public class Triangle extends Shape implements Polygonal {
+public class Triangle extends Shape {
 	
 	// Сторона a
 	private double aSide;
@@ -94,71 +93,5 @@ public class Triangle extends Shape implements Polygonal {
 	// Расчет длинны описанной окружности
 	public double lengthCircumscribeCircle() {
 		return 2 * Math.PI * this.radiusCircumscribeCircle(); 
-	}
-
-	// Форматированный вывод параметров фигуры
-	@Override
-	public void info() {
-		System.out.printf(
-			"\n----------------------------------------\n" +
-			"Параметры треугольника: a = %.2f, b = %.2f, с = %.2f\n" +
-			"----------------------------------------\n\n", 
-			this.getSideA(), 
-			this.getSideB(), 
-			this.getSideC()
-		);
-	}
-	
-	// Форматированный вывод расчетов периметра	
-	@Override
-	public void perimeterInfo() {
-		System.out.printf(
-			"\nПериметр:\n" +
-			"P = a + b + c = %.2f + %.2f + %.2f = %.2f\n", 
-			this.getSideA(), 
-			this.getSideB(), 
-			this.getSideC(), 
-			this.perimeter()
-		);
-	}
-	
-	// Форматированный вывод расчетов площади
-	@Override
-	public void areaInfo() {
-		System.out.printf(
-			"\nПлощадь:\n" +
-			"S = sqrt(p * (p - a) * (p - b) * (p - c)) = sqrt(%.2f * (%.2f - %.2f) * (%.2f - %.2f) * (%.2f - %.2f)) = %.2f\n", 
-			this.seimPerimeter(),
-			this.seimPerimeter(),
-			this.getSideA(), 
-			this.seimPerimeter(),
-			this.getSideB(),
-			this.seimPerimeter(),
-			this.getSideC(), 
-			this.area()
-		);
-	}
-	
-	// Форматированный вывод расчетов описанной окружности
-	@Override
-	public void circumscribeCircleInfo() {
-		System.out.printf(
-			"\nОписаная окружность:\n" + 
-			"C = 2 * PI * R = 2 * 3.14 * %.2f = %.2f\n",
-			this.radiusCircumscribeCircle(),
-			this.lengthCircumscribeCircle()
-		);
-	}
-
-	@Override
-	public void diagonalInfo() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void inscribeCircleInfo() {
-		// TODO Auto-generated method stub
-		
 	}
 }

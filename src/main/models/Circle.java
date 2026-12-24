@@ -8,7 +8,7 @@ package main.models;
  * с указанием формул, параметров, учавствующих в расчетах, результат расчетов.
  */
 
-public class Circle extends Shape{
+public class Circle extends Shape {
 	
 	// Радиус окружности
 	private double radius;

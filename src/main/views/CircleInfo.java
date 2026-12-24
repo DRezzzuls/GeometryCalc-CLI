@@ -8,10 +8,10 @@ import main.utils.Curvilinear;
  * 
  */
 
-public class CircleInfo implements Curvilinear {
+public class CircleInfo implements Curvilinear{
 
-	@Override
 	// Форматированный вывод параметров фигуры
+	@Override
 	public void info(double radius) {
 		System.out.printf(
 			"\n----------------------------------------\n" +

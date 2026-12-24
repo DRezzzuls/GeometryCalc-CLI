@@ -2,7 +2,7 @@ package main.views;
 
 import main.utils.Polygonal;
 
-public class RectangleInfo implements Polygonal{
+public class RectangleInfo implements Polygonal {
 	
 	// Форматированный вывод параметров фигуры
 	@Override
@@ -25,7 +25,7 @@ public class RectangleInfo implements Polygonal{
 		);
 	}
 
-	// Форматированный вывод расчетов периметра	
+	// Форматированный вывод расчетов периметра
 	@Override
 	public void perimeterInfo(double aSide, double bSide, double perimeter) {
 		System.out.printf(
@@ -36,7 +36,6 @@ public class RectangleInfo implements Polygonal{
 	}
 	
 	// Форматированный вывод расчетов диагонали
-	@Override
 	public void diagonalInfo(double aSide, double bSide, double diagonal) {
 		System.out.printf(
 			"\nДиагональ:\n" +
@@ -46,7 +45,6 @@ public class RectangleInfo implements Polygonal{
 	}
 	
 	// Форматированный вывод расчетов описанной окружности
-	@Override
 	public void circumscribeCircleInfo(double diagonal, double circumscribeCircle) {
 		System.out.printf(
 			"\nОписанная окружность:\n" + 
@@ -56,7 +54,6 @@ public class RectangleInfo implements Polygonal{
 	}
 	
 	// Форматированный вывод расчетов вписанной окружности
-	@Override
 	public void inscribeCircleInfo(double aSide, double inscribeCircle) {	
 		System.out.printf(
 			"\nВписанная окружность:\n" +
