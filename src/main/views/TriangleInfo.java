@@ -1,11 +1,13 @@
 package main.views;
 
-import main.utils.Polygonal;
 
-public class TriangleInfo implements Polygonal{
+/* Класс TriangleInfo является CLI-представлением 
+ * по расчитанным параметрам треугольника.
+ */
+
+public class TriangleInfo {
 	
 	// Форматированный вывод параметров фигуры
-	@Override
 	public void info(double aSide, double bSide, double cSide) {
 		System.out.printf(
 			"\n----------------------------------------\n" +
@@ -16,7 +18,6 @@ public class TriangleInfo implements Polygonal{
 	}
 	
 	// Форматированный вывод расчетов периметра	
-	@Override
 	public void perimeterInfo(double aSide, double bSide, double cSide, double perimeter) {
 		System.out.printf(
 			"\nПериметр:\n" +
@@ -26,7 +27,6 @@ public class TriangleInfo implements Polygonal{
 	}
 	
 	// Форматированный вывод расчетов площади
-	@Override
 	public void areaInfo(double aSide, double bSide, double cSide, double seim, double area) {
 		System.out.printf(
 			"\nПлощадь:\n" +

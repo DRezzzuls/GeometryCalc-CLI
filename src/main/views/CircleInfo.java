@@ -3,7 +3,6 @@ package main.views;
 
 /* Класс CircleInfo является CLI-представлением 
  * по расчитанным параметрам окружностей.
- * 
  */
 
 public class CircleInfo {

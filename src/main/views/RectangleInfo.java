@@ -1,6 +1,9 @@
 package main.views;
 
 
+/* Класс RectangleInfo является CLI-представлением 
+ * по расчитанным параметрам прямоугольника.
+ */
 
 public class RectangleInfo {
 	
