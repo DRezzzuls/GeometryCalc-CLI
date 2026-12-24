@@ -7,4 +7,9 @@ package main.models;
 
 public abstract class Shape {
 
+	// Расчет площади
+	public abstract double area(); 
+	
+	// Расчет периметра
+	public abstract double perimeter(); 
 }

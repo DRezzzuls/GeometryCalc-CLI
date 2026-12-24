@@ -1,13 +1,28 @@
 package main.models;
 
 
-/* Класс Circle родительский абстрактный класс CircleShape.
+/* Класс Circle родительский абстрактный класс Shape.
  * 1) Использует методы родительского класса для расчетов.
  * 2) Проверяет возможность существования геометрической фигуры с введенными параметрами.
  * 3) Предоставляет методы форматированного вывода расчетов.
  * с указанием формул, параметров, учавствующих в расчетах, результат расчетов.
  */
 
-public class Circle {
-
+public class Circle extends Shape{
+	
+	// Радиус окружности
+	private double radius;
+	
+	
+	// Расчет площади окружности
+	@Override
+	public double area() {
+		return Math.PI * Math.pow(this.radius, 2);
+	}
+	
+	// Расчет периметра окружности
+	@Override
+	public double perimeter() {
+		return 0;
+	}
 }
