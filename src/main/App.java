@@ -2,6 +2,7 @@ package main;
 
 import main.enums.StateEnum;
 import main.utils.InputProvider;
+import main.Controller.CalculatorController;
 
 /* Точка входа в приложение.
  * 1) Создает экземпляр класса InputProvider (обертка вокруг объекта потока Scanner).
@@ -18,7 +19,7 @@ public class App {
 	
 	public static void main(String[] args) {
 		InputProvider input = new InputProvider();
-		
+		CalculatorController calculatorController = new CalculatorController(input);
 		currentState = StateEnum.RUN;
 		
 		while (currentState != StateEnum.TERMINATED) {
