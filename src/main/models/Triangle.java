@@ -69,4 +69,14 @@ public class Triangle extends Shape{
 	public double seimPerimeter() {
 		return this.perimeter() / 2;
 	}
+	
+	// Расчет радиуса описанной окружности
+	public double radiusCircumscribeCircle() {
+		return (this.aSide * this.bSide * this.cSide) / (4 * this.area());
+	}
+	
+	// Расчет длинны описанной окружности
+	public double lengthCircumscribeCircle() {
+		return 2 * Math.PI * this.radiusCircumscribeCircle(); 
+	}
 }

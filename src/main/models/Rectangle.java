@@ -39,4 +39,19 @@ public class Rectangle extends Shape {
 	public double perimeter() {
 		return 2 * (this.aSide + this.bSide);
 	}
+	
+	// Расчет диагонали
+	public double diagonal() {
+		return Math.sqrt(Math.pow(aSide, 2) + Math.pow(bSide, 2));
+	}
+	
+	// Расчет описанной окружности
+	public double circumscribeCircle() {
+		return Math.PI * this.diagonal();
+	}
+
+	// Расчет вписанной окружности (только для квадрата)
+	public double inscribeCircle() {
+		return this.aSide / 2;
+	}
 }

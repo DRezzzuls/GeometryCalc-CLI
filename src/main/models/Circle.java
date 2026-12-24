@@ -36,4 +36,14 @@ public class Circle extends Shape{
 	public double perimeter() {
 		return 0;
 	}
+	
+	// Расчет длинны окружности
+	public double lengthCircle() {
+		return 2 * Math.PI * this.radius;
+	}
+	
+	// Расчитать диаметр окружности
+	public double diamerer() {
+		 return 2 * radius;
+	}
 }
