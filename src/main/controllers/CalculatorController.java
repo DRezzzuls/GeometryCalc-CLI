@@ -1,4 +1,4 @@
-package main.Controller;
+package main.controllers;
 
 import main.utils.InputProvider;
 import main.enums.StateEnum;
@@ -38,9 +38,9 @@ public class CalculatorController {
 		switch (choice) {
 			case 1: { rectangleInfo.perimeterInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.perimeter()); break; }
 			case 2: { rectangleInfo.areaInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.area()); break; }
-			case 3: { rectangleInfo.diagonalInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.diagonal());; break; }
-			case 4: { rectangleInfo.circumscribeCircleInfo(rectangle.diagonal(), rectangle.circumscribeCircle());; break; }
-			case 5: { rectangleInfo.inscribeCircleInfo(rectangle.getSideA(), rectangle.inscribeCircle());; break; }
+			case 3: { rectangleInfo.diagonalInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.diagonal()); break; }
+			case 4: { rectangleInfo.circumscribeCircleInfo(rectangle.diagonal(), rectangle.circumscribeCircle()); break; }
+			case 5: { rectangleInfo.inscribeCircleInfo(rectangle.getSideA(), rectangle.inscribeCircle()); break; }
 			case 6: { return StateEnum.RECTANGLE_PAGE; }
 			case 7: { return StateEnum.MAIN_MENU_PAGE; }
 			default: { return; }
@@ -59,7 +59,7 @@ public class CalculatorController {
 		
 		int choice = input.inputInt();
 		switch (choice) {
-			case 1: { triangleInfo.perimeterInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.perimeter());; break; }
+			case 1: { triangleInfo.perimeterInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.perimeter()); break; }
 			case 2: { triangleInfo.areaInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.seimPerimeter(), triangle.area()); break; }
 			case 3: { triangleInfo.circumscribeCircleInfo(triangle.radiusCircumscribeCircle(), triangle.lengthCircumscribeCircle()); break; }
 			case 4: { return StateEnum.TRIANGLE_PAGE; }
@@ -75,8 +75,8 @@ public class CalculatorController {
 		int choice = input.inputInt();
 		switch (choice) {
 			case 1: { circleInfo.lengthCircleInfo(circle.getRadius(), circle.lengthCircle()); break; }
-			case 2: { circleInfo.areaInfo(circle.radius(), circle.area());; break; }
-			case 3: { circleInfo.diameterInfo(circle.getRadius(), circle.diamerer());; break; }
+			case 2: { circleInfo.areaInfo(circle.getRadius(), circle.area()); break; }
+			case 3: { circleInfo.diameterInfo(circle.getRadius(), circle.diamerer()); break; }
 			case 4: { return StateEnum.CIRCLE_PAGE; }
 			case 5: { return StateEnum.MAIN_MENU_PAGE; }
 			default: { return; }

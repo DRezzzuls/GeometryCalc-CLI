@@ -1,8 +1,8 @@
 package main;
 
+import main.controllers.CalculatorController;
 import main.enums.StateEnum;
 import main.utils.InputProvider;
-import main.Controller.CalculatorController;
 
 /* Точка входа в приложение.
  * 1) Создает экземпляр класса InputProvider (обертка вокруг объекта потока Scanner).
