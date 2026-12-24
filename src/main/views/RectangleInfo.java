@@ -1,11 +1,29 @@
 package main.views;
 
+import main.utils.Calculatable;
 
 /* Класс RectangleInfo является CLI-представлением 
  * по расчитанным параметрам прямоугольника.
  */
 
-public class RectangleInfo {
+public class RectangleInfo implements Calculatable {
+	
+	// Вывод меню доступных расчетов
+	@Override
+	public void calculateMenu() {
+		System.out.print(
+			"Выберите действие:\n" +
+			"1) Периметр\n" +
+			"2) Площадь\n" +
+			"3) Диагональ\n" +
+			"4) Длина описанной окружности\n" +
+			"5) Радиус вписанной окружности (только квадрат)\n" +
+			"6) Ввести новые параметры\n" +
+			"7) Выход\n" +
+			"\n" +
+			"Ваш выбор: "
+		);
+	}
 	
 	// Форматированный вывод параметров фигуры
 	public void info(double aSide, double bSide) {

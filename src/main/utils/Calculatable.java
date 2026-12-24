@@ -6,6 +6,7 @@ package main.utils;
  */
 
 public interface Calculatable {
-
 	
+	// Вывод меню доступных расчетов
+	public void calculateMenu();
 }
