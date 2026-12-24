@@ -15,7 +15,7 @@ public class App {
 	
 	public static StateEnum currentState;
 	
-	public static void main(System[] args) {
+	public static void main(String[] args) {
 		while (currentState != StateEnum.TERMINATED) {
 			switch (currentState) {
 				case StateEnum.RUN: {}
@@ -31,6 +31,5 @@ public class App {
 				default: {}
 			}
 		}
-		
 	}
 }
