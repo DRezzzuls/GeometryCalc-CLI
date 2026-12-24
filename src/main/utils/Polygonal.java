@@ -6,5 +6,22 @@ package main.utils;
  */
 
 public interface Polygonal {
+	
+	// Форматированный вывод параметров фигуры
+	public void info();
+	
+	// Форматированный вывод расчетов площади
+	public void areaInfo();
 
+	// Форматированный вывод расчетов периметра	
+	public void perimeterInfo();
+	
+	// Форматированный вывод расчетов диагонали
+	public void diagonalInfo();
+	
+	// Форматированный вывод расчетов описанной окружности
+	public void circumscribeCircleInfo();
+	
+	// Форматированный вывод расчетов вписанной окружности
+	public void inscribeCircleInfo();
 }

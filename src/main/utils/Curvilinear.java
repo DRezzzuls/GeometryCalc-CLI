@@ -7,4 +7,15 @@ package main.utils;
 
 public interface Curvilinear {
 
+	// Форматированный вывод параметров фигуры
+	public void info();
+
+	// Форматированный вывод расчетов площади
+	public void areaInfo();
+	
+	// Форматированный вывод расчетов длинны
+	public void lengthCircleInfo();
+	
+	// Форматированный вывод расчетов диаметра
+	public void diameterInfo();
 }
