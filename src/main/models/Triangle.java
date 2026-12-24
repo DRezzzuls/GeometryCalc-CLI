@@ -20,6 +20,38 @@ public class Triangle extends Shape{
 	private double cSide;	
 	
 	
+	// Присвоить стороне a значение  
+	public void setSideA(double aSide) {
+		this.aSide = aSide;
+	}
+	
+	// Присвоить стороне b значение 
+	public void setSideB(double bSide) {
+		this.bSide = bSide;
+	}
+	
+	// Присвоить стороне c значение 
+	public void setSideC(double cSide) {
+		this.cSide = cSide;
+	}
+	
+	
+	// Получить сторону a
+	public double getSideA() {
+		return this.aSide;
+	}
+	
+	// Получить сторону b
+	public double getSideB() {
+		return this.bSide;
+	}
+	
+	// Получить сторону b
+	public double getSideC() {
+		return this.cSide;
+	}
+	
+	
 	// Расчет площади
 	@Override 
 	public double area() {

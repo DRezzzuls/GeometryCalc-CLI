@@ -17,6 +17,17 @@ public class Rectangle extends Shape {
 	private double bSide;	
 	
 	
+	// Присвоить стороне a значение  
+	public void setSideA(double aSide) {
+		this.aSide = aSide;
+	}
+	
+	// Присвоить стороне b значение 
+	public void setSideB(double bSide) {
+		this.bSide = bSide;
+	}
+	
+	
 	// Расчет площади
 	@Override 
 	public double area() {

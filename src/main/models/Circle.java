@@ -14,6 +14,17 @@ public class Circle extends Shape{
 	private double radius;
 	
 	
+	// Присвоить радиус окружности  
+	public void setRadius(double radius) {
+		this.radius = radius;
+	}
+	
+	// Получить радиус окружности
+	public double getRadius() {
+		return this.radius;
+	}
+	
+	
 	// Расчет площади окружности
 	@Override
 	public double area() {
