@@ -33,6 +33,7 @@ public class App {
 	
 	public static void main(String[] args) {
 		currentState = StateEnum.RUN;
+		
 		while (currentState != StateEnum.TERMINATED) {
 			switch (currentState) {
 				case StateEnum.RUN: { currentState = applicationController.mainMenu(); break; }

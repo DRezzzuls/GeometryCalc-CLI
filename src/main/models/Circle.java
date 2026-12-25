@@ -16,7 +16,7 @@ public class Circle extends Shape {
 	
 	// Проверка на значения > 0;
 	protected void validAboveZero(double radius) {
-		if (radius < 0) { 
+		if (radius <= 0) { 
 			throw new IllegalArgumentException("Радиус не может быть отрицательным!"); 
 		}
 	}

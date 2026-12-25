@@ -29,7 +29,7 @@ public class InputProvider implements Inputable {
 	public double inputDouble(){
 		while (true) {
 			try {
-				return scanner.nextFloat();					
+				return scanner.nextDouble();					
 			
 			} catch (Exception e) {
 				scanner.nextLine();

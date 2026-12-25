@@ -29,7 +29,7 @@ public class Triangle extends Shape {
 	
 	// Проверка на значения > 0;
 	protected void validAboveZero(double side) {
-		if (side < 0) {
+		if (side <= 0) {
 			throw new IllegalArgumentException("Стороны треугольника не могут быть отрицательными!");
 		}
 	}
