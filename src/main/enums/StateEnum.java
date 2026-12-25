@@ -7,6 +7,7 @@ public enum StateEnum {
 	RUN,
 	INTERRUPT,
 	TERMINATED,
+	RETRY_ERROR,
 	
 	MAIN_MENU_PAGE,
 	RECTANGLE_PAGE,

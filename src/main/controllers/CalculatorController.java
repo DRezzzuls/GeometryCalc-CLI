@@ -1,6 +1,7 @@
 package main.controllers;
 
 import main.utils.InputProvider;
+import main.enums.StateEnum;
 import main.models.*;
 import main.views.*;
 
@@ -29,7 +30,7 @@ public class CalculatorController {
 	}
 	
 	
-	public void mainMenu() {
+	public StateEnum mainMenu() {
 		appMenu.mainMenu();
 		
 		int choice = input.inputInt();
@@ -38,13 +39,13 @@ public class CalculatorController {
 			case 2: { calculateRectangle(); }
 			case 3: { calculateTriangle(); }
 			case 4: { calculateCircle(); }
-			case 5: { return; }
-			default: { return; }
+			case 5: { return StateEnum.TERMINATED; }
+			default: { return StateEnum.RETRY_ERROR; }
 		}
 	}
 	
 	
-	public void calculateRectangle() {
+	public StateEnum calculateRectangle() {
 		System.out.print("Введите длину стороны прямоугольника a: ");
 		rectangle.setSideA(input.inputDouble());
 		
@@ -62,14 +63,14 @@ public class CalculatorController {
 				case 3: { rectangleInfo.diagonalInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.diagonal()); break; }
 				case 4: { rectangleInfo.circumscribeCircleInfo(rectangle.diagonal(), rectangle.circumscribeCircle()); break; }
 				case 5: { rectangleInfo.inscribeCircleInfo(rectangle.getSideA(), rectangle.inscribeCircle()); break; }
-				case 6: { calculateRectangle(); }
-				case 7: { mainMenu(); }
-				default: { return; }
+				case 6: { return StateEnum.RECTANGLE_PAGE; }
+				case 7: { return StateEnum.MAIN_MENU_PAGE; }
+				default: { return StateEnum.RETRY_ERROR; }
 			}
 		}
 	}
 	
-	public void calculateTriangle() {
+	public StateEnum calculateTriangle() {
 		System.out.print("Введите длину стороны треугольника a: ");
 		triangle.setSideA(input.inputDouble());
 		
@@ -87,14 +88,14 @@ public class CalculatorController {
 				case 1: { triangleInfo.perimeterInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.perimeter()); break; }
 				case 2: { triangleInfo.areaInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.seimPerimeter(), triangle.area()); break; }
 				case 3: { triangleInfo.circumscribeCircleInfo(triangle.radiusCircumscribeCircle(), triangle.lengthCircumscribeCircle()); break; }
-				case 4: { calculateTriangle(); }
-				case 5: { mainMenu(); }
-				default: { return; }
+				case 4: { return StateEnum.TRIANGLE_PAGE; }
+				case 5: { return StateEnum.MAIN_MENU_PAGE; }
+				default: { return StateEnum.RETRY_ERROR; }
 			}
 		}
 	}
 	
-	public void calculateCircle() {
+	public StateEnum calculateCircle() {
 		System.out.print("Введите радиус окружности: ");
 		circle.setRadius(input.inputDouble());
 		
@@ -106,9 +107,9 @@ public class CalculatorController {
 				case 1: { circleInfo.lengthCircleInfo(circle.getRadius(), circle.lengthCircle()); break; }
 				case 2: { circleInfo.areaInfo(circle.getRadius(), circle.area()); break; }
 				case 3: { circleInfo.diameterInfo(circle.getRadius(), circle.diamerer()); break; }
-				case 4: { calculateCircle(); }
-				case 5: { mainMenu(); }
-				default: { return; }
+				case 4: { return StateEnum.CIRCLE_PAGE; }
+				case 5: { return StateEnum.MAIN_MENU_PAGE; }
+				default: { return StateEnum.RETRY_ERROR; }
 			}
 		}
 	}
