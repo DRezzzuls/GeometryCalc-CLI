@@ -1,5 +1,7 @@
 package main.views;
 
+import java.lang.classfile.attribute.ExceptionsAttribute;
+
 /*
  * Класс AppMenu реализует CLI-интерфейс приложения. 
  */
@@ -69,8 +71,8 @@ public class AppMenu {
 		);
 	}
 	
-	public void retryErrorMessage() {
-		System.out.println("Ошибочный ввод! Повторите попытку.\n");
+	public void errorMessage(Exception e) {
+		System.out.println(e.getMessage());
 	}
 	
 	public void retryErrorTerminateMessage() {

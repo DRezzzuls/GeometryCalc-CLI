@@ -40,7 +40,7 @@ public class ApplicationController {
 		
 		} catch(Exception e) {
 			if (retryAttempts.canRetry()) {
-				appMenu.retryErrorMessage();
+				appMenu.errorMessage(e);
 				return StateEnum.RECTANGLE_CALC;
 			}
 		
@@ -61,7 +61,7 @@ public class ApplicationController {
 		
 		} catch(Exception e) {
 			if (retryAttempts.canRetry()) {
-				appMenu.retryErrorMessage();
+				appMenu.errorMessage(e);
 				return StateEnum.RECTANGLE_CALC;
 			}
 			appMenu.retryErrorTerminateMessage();
@@ -86,7 +86,7 @@ public class ApplicationController {
 		
 		} catch(Exception e) {
 			if (retryAttempts.canRetry()) {
-				appMenu.retryErrorMessage();
+				appMenu.errorMessage(e);
 				return StateEnum.RECTANGLE_CALC;
 			}
 		
@@ -104,7 +104,7 @@ public class ApplicationController {
 		
 		} catch(Exception e) {
 			if (retryAttempts.canRetry()) {
-				appMenu.retryErrorMessage();
+				appMenu.errorMessage(e);
 				return StateEnum.RECTANGLE_CALC;
 			}
 		
