@@ -1,6 +1,7 @@
 package main.controllers;
 
 import main.utils.InputProvider;
+import main.enums.StateEnum;
 import main.models.*;
 import main.views.*;
 
@@ -13,6 +14,8 @@ public class CalculatorController {
 	
 	private final InputProvider input;
 	
+	private AppMenu appMenu;
+	
 	private RectangleInfo rectangleInfo;
 	private TriangleInfo triangleInfo;
 	private CircleInfo circleInfo;
@@ -24,6 +27,21 @@ public class CalculatorController {
 	
 	public CalculatorController(InputProvider input) {
 		this.input = input;
+	}
+	
+	
+	public void mainMenu() {
+		appMenu.mainMenu();
+		
+		int choice = input.inputInt();
+		switch (choice) {
+			case 1: { calculateRectangle(); }
+			case 2: { calculateRectangle(); }
+			case 3: { calculateTriangle(); }
+			case 4: { calculateCircle(); }
+			case 5: { return; }
+			default: { return; }
+		}
 	}
 	
 	
