@@ -10,7 +10,9 @@ import main.views.*;
  */
 
 public class CalculatorController {
+	
 	private final InputProvider input;
+	
 	private RectangleInfo rectangleInfo;
 	private TriangleInfo triangleInfo;
 	private CircleInfo circleInfo;

@@ -2,7 +2,7 @@ package main;
 
 import main.controllers.ApplicationController;
 import main.controllers.CalculatorController;
-import main.enums.StateEnum;
+import main.enums.*;
 import main.utils.InputProvider;
 
 /* Точка входа в приложение.
@@ -15,9 +15,10 @@ import main.utils.InputProvider;
  */
 
 public class App {
-	private InputProvider input;
-	private ApplicationController applicationController = new ApplicationController(input);
-	private CalculatorController calculatorController = new CalculatorController(input);
+	
+	private static InputProvider input;
+	private static ApplicationController applicationController = new ApplicationController(input);
+	private static CalculatorController calculatorController = new CalculatorController(input);
 	
 	public static StateEnum currentState;
 	
@@ -27,16 +28,12 @@ public class App {
 		
 		while (currentState != StateEnum.TERMINATED) {
 			switch (currentState) {
-				case StateEnum.RUN: {}
-				case StateEnum.MAIN_MENU_PAGE: {}
+				case StateEnum.RUN: { applicationController.mainMenu(); break; }
+				case StateEnum.MAIN_MENU_PAGE: { applicationController.mainMenu(); break; }
 				case StateEnum.RECTANGLE_PAGE: {}
 				case StateEnum.QUADRATE_PAGE: {}
 				case StateEnum.TRIANGLE_PAGE: {}
 				case StateEnum.CIRCLE_PAGE: {}
-				case StateEnum.RECTANGLE_CALC: {}
-				case StateEnum.QUADRATE_CALC: {}
-				case StateEnum.TRIANGLE_CALC: {}
-				case StateEnum.CIRCLE_CALC: {}
 				default: {}
 			}
 		}
