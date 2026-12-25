@@ -25,7 +25,7 @@ public class Rectangle extends Shape {
 	}
 	
 	// Валидация отризательных параметров
-	protected void validAboveZero(double aSide, double bSide) {
+	protected void validAboveZero(double side) {
 		if (aSide < 0 || bSide < 0) {
 			throw new IllegalArgumentException("Стороны прямоугольника не могут быть отрицательными!");
 		}
@@ -34,11 +34,13 @@ public class Rectangle extends Shape {
 	
 	// Присвоить стороне a значение  
 	public void setSideA(double aSide) {
+		validAboveZero(aSide);
 		this.aSide = aSide;
 	}
 	
 	// Присвоить стороне b значение 
 	public void setSideB(double bSide) {
+		validAboveZero(bSide);
 		this.bSide = bSide;
 	}
 	

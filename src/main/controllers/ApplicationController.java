@@ -7,6 +7,11 @@ import main.models.Circle;
 import main.models.Rectangle;
 import main.models.Triangle;
 
+
+/* Контроллер CLI-приложения
+ * 
+ */
+
 public class ApplicationController {
 
 	private final InputProvider input;
