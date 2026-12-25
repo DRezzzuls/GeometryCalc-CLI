@@ -10,11 +10,7 @@ import main.models.Triangle;
 public class ApplicationController {
 
 	private final InputProvider input;
-	
-	private Rectangle rectangle;
-	private Triangle triangle;
-	private Circle circle;
-	
+
 	private AppMenu appMenu = new AppMenu();
 	
 	public ApplicationController(InputProvider input) {
@@ -35,8 +31,7 @@ public class ApplicationController {
 		}
 	}
 	
-
-	public StateEnum calculateRectangle() {
+	public StateEnum inputValueRectangle(Rectangle rectangle) {
 		System.out.print("Введите длину стороны прямоугольника a: ");
 		rectangle.setSideA(input.inputDouble());
 		
@@ -46,7 +41,7 @@ public class ApplicationController {
 		return StateEnum.RECTANGLE_CALC;
 	}
 	
-	public StateEnum calculateTriangle() {
+	public StateEnum inputValueTriangle(Triangle triangle) {
 		System.out.print("Введите длину стороны треугольника a: ");
 		triangle.setSideA(input.inputDouble());
 		
@@ -59,7 +54,7 @@ public class ApplicationController {
 		return StateEnum.TRIANGLE_CALC;
 	}
 	
-	public StateEnum calculateCircle() {
+	public StateEnum inputValueCircle(Circle circle) {
 		System.out.print("Введите радиус окружности: ");
 		circle.setRadius(input.inputDouble());
 	

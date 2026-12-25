@@ -16,18 +16,13 @@ public class CalculatorController {
 
 	private RectangleInfo rectangleInfo = new RectangleInfo();
 	private TriangleInfo triangleInfo = new TriangleInfo();
-	private CircleInfo circleInfo = new CircleInfo();
-	
-	private Rectangle rectangle;
-	private Triangle triangle;
-	private Circle circle;
-	
+	private CircleInfo circleInfo = new CircleInfo();	
 	
 	public CalculatorController(InputProvider input) {
 		this.input = input;
 	}
 	
-	public StateEnum calculateRectangle() {
+	public StateEnum calculateRectangle(Rectangle rectangle) {
 		int choice = input.inputInt();
 		switch (choice) {
 			case 1: { rectangleInfo.perimeterInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.perimeter()); break; }
@@ -39,9 +34,11 @@ public class CalculatorController {
 			case 7: { return StateEnum.MAIN_MENU_PAGE; }
 			default: { return StateEnum.RETRY_ERROR; }
 		}
+		
+		return StateEnum.RECTANGLE_CALC;
 	}
 	
-	public StateEnum calculateTriangle() {
+	public StateEnum calculateTriangle(Triangle triangle) {
 		int choice = input.inputInt();
 		switch (choice) {
 			case 1: { triangleInfo.perimeterInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.perimeter()); break; }
@@ -51,11 +48,11 @@ public class CalculatorController {
 			case 5: { return StateEnum.MAIN_MENU_PAGE; }
 			default: { return StateEnum.RETRY_ERROR; }
 		}
+		
+		return StateEnum.TRIANGLE_CALC;
 	}
 	
-	public StateEnum calculateCircle() {
-		circleInfo.calculateMenu();
-
+	public StateEnum calculateCircle(Circle circle) {
 		int choice = input.inputInt();
 		switch (choice) {
 			case 1: { circleInfo.lengthCircleInfo(circle.getRadius(), circle.lengthCircle()); break; }
@@ -65,5 +62,7 @@ public class CalculatorController {
 			case 5: { return StateEnum.MAIN_MENU_PAGE; }
 			default: { return StateEnum.RETRY_ERROR; }
 		}
+		
+		return StateEnum.CIRCLE_CALC;
 	}
 }
