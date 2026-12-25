@@ -64,6 +64,7 @@ public class ApplicationController {
 				appMenu.errorMessage(e);
 				return StateEnum.RECTANGLE_PAGE;
 			}
+			
 			appMenu.retryErrorTerminateMessage();
 			return StateEnum.TERMINATED;
 		}

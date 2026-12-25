@@ -22,7 +22,6 @@ import main.utils.InputProvider;
 public class App {
 	
 	private static InputProvider input = new InputProvider();
-	private static RetryAttempts retryAttempts = new RetryAttempts();
 	private static ApplicationController applicationController = new ApplicationController(input);
 	private static CalculatorController calculatorController = new CalculatorController(input);
 	
@@ -33,33 +32,22 @@ public class App {
 	public static StateEnum currentState;
 	
 	public static void main(String[] args) {
-		try {
-			retryAttempts.setAttempts(5);
-			
-			currentState = StateEnum.RUN;
-			while (currentState != StateEnum.TERMINATED) {
-				switch (currentState) {
-					case StateEnum.RUN: { currentState = applicationController.mainMenu(); break; }
-					case StateEnum.MAIN_MENU_PAGE: { currentState = applicationController.mainMenu(); break; }
-					case StateEnum.RECTANGLE_PAGE: { currentState = applicationController.inputValueRectangle(rectangle); break; }
-					case StateEnum.TRIANGLE_PAGE: { currentState = applicationController.inputValueTriangle(triangle); break; }
-					case StateEnum.CIRCLE_PAGE: { currentState = applicationController.inputValueCircle(circle); break; }
-					case StateEnum.RECTANGLE_CALC: { currentState = calculatorController.calculateRectangle(rectangle); break; }
-					case StateEnum.TRIANGLE_CALC: { currentState = calculatorController.calculateTriangle(triangle); break; }
-					case StateEnum.CIRCLE_CALC: { currentState = calculatorController.calculateCircle(circle); break; }
-					case StateEnum.RETRY_ERROR: { retryAttempts.canRetry(); break; }
-					default: { currentState = StateEnum.RETRY_ERROR; }
-				}
+		currentState = StateEnum.RUN;
+		while (currentState != StateEnum.TERMINATED) {
+			switch (currentState) {
+				case StateEnum.RUN: { currentState = applicationController.mainMenu(); break; }
+				case StateEnum.MAIN_MENU_PAGE: { currentState = applicationController.mainMenu(); break; }
+				case StateEnum.RECTANGLE_PAGE: { currentState = applicationController.inputValueRectangle(rectangle); break; }
+				case StateEnum.TRIANGLE_PAGE: { currentState = applicationController.inputValueTriangle(triangle); break; }
+				case StateEnum.CIRCLE_PAGE: { currentState = applicationController.inputValueCircle(circle); break; }
+				case StateEnum.RECTANGLE_CALC: { currentState = calculatorController.calculateRectangle(rectangle); break; }
+				case StateEnum.TRIANGLE_CALC: { currentState = calculatorController.calculateTriangle(triangle); break; }
+				case StateEnum.CIRCLE_CALC: { currentState = calculatorController.calculateCircle(circle); break; }
+				default: { return; }
 			}
-		} catch(Exception e) {
-			if (retryAttempts.canRetry()) {
-				currentState = StateEnum.RECTANGLE_CALC;
-			}
-		
-		} finally {			
-			currentState = StateEnum.TERMINATED;
-			input.terminate();
 		}
-		
+	
+		currentState = StateEnum.TERMINATED;
+		input.terminate();	
 	}
 }
