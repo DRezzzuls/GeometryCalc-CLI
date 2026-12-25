@@ -47,40 +47,63 @@ public class CalculatorController {
 				appMenu.retryErrorMessage();
 				return StateEnum.RECTANGLE_CALC;
 			}
+			
 			appMenu.retryErrorTerminateMessage();
 			return StateEnum.TERMINATED;
 		}
 	}
 	
 	public StateEnum calculateTriangle(Triangle triangle) {
-		appMenu.triangleMenu();
-		
-		int choice = input.inputInt();
-		switch (choice) {
-			case 1: { triangleInfo.perimeterInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.perimeter()); break; }
-			case 2: { triangleInfo.areaInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.seimPerimeter(), triangle.area()); break; }
-			case 3: { triangleInfo.circumscribeCircleInfo(triangle.radiusCircumscribeCircle(), triangle.lengthCircumscribeCircle()); break; }
-			case 4: { return StateEnum.TRIANGLE_PAGE; }
-			case 5: { return StateEnum.MAIN_MENU_PAGE; }
-			default: { return StateEnum.RETRY_ERROR; }
+		try {
+			appMenu.triangleMenu();
+			
+			int choice = input.inputInt();
+			switch (choice) {
+				case 1: { triangleInfo.perimeterInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.perimeter()); break; }
+				case 2: { triangleInfo.areaInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.seimPerimeter(), triangle.area()); break; }
+				case 3: { triangleInfo.circumscribeCircleInfo(triangle.radiusCircumscribeCircle(), triangle.lengthCircumscribeCircle()); break; }
+				case 4: { return StateEnum.TRIANGLE_PAGE; }
+				case 5: { return StateEnum.MAIN_MENU_PAGE; }
+				default: { return StateEnum.RETRY_ERROR; }
+			}
+			
+			return StateEnum.TRIANGLE_CALC;
+			
+		} catch(Exception e) {
+			if (retryAttempts.canRetry()) {
+				appMenu.retryErrorMessage();
+				return StateEnum.RECTANGLE_CALC;
+			}
+			
+			appMenu.retryErrorTerminateMessage();
+			return StateEnum.TERMINATED;
 		}
-		
-		return StateEnum.TRIANGLE_CALC;
 	}
 	
 	public StateEnum calculateCircle(Circle circle) {
-		appMenu.circleMenu();
-		
-		int choice = input.inputInt();
-		switch (choice) {
-			case 1: { circleInfo.lengthCircleInfo(circle.getRadius(), circle.lengthCircle()); break; }
-			case 2: { circleInfo.areaInfo(circle.getRadius(), circle.area()); break; }
-			case 3: { circleInfo.diameterInfo(circle.getRadius(), circle.diamerer()); break; }
-			case 4: { return StateEnum.CIRCLE_PAGE; }
-			case 5: { return StateEnum.MAIN_MENU_PAGE; }
-			default: { return StateEnum.RETRY_ERROR; }
+		try {
+			appMenu.circleMenu();
+			
+			int choice = input.inputInt();
+			switch (choice) {
+				case 1: { circleInfo.lengthCircleInfo(circle.getRadius(), circle.lengthCircle()); break; }
+				case 2: { circleInfo.areaInfo(circle.getRadius(), circle.area()); break; }
+				case 3: { circleInfo.diameterInfo(circle.getRadius(), circle.diamerer()); break; }
+				case 4: { return StateEnum.CIRCLE_PAGE; }
+				case 5: { return StateEnum.MAIN_MENU_PAGE; }
+				default: { return StateEnum.RETRY_ERROR; }
+			}
+			
+			return StateEnum.CIRCLE_CALC;
+			
+		} catch(Exception e) {
+			if (retryAttempts.canRetry()) {
+				appMenu.retryErrorMessage();
+				return StateEnum.RECTANGLE_CALC;
+			}
+			
+			appMenu.retryErrorTerminateMessage();
+			return StateEnum.TERMINATED;
 		}
-		
-		return StateEnum.CIRCLE_CALC;
 	}
 }
