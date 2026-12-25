@@ -75,10 +75,19 @@ public class AppMenu {
 	}
 	
 	public void errorMessage(Exception e) {
-		System.out.println("\n" + e.getMessage() + "\n");
+		System.out.println(
+			"\n" + 
+			e.getMessage() + 
+			"\n"
+		);
 	}
 	
 	public void retryErrorTerminateMessage() {
-		System.out.println("\nПревышен лимит ошибочного ввода!\n");
+		System.out.println(
+			"\n" +
+			"Превышен лимит ошибочного ввода!" +
+			"Завершение работы прриложения..." +
+			"\n"
+		);
 	}
 }

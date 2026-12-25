@@ -56,9 +56,10 @@ public class App {
 				currentState = StateEnum.RECTANGLE_CALC;
 			}
 		
+		} finally {			
 			currentState = StateEnum.TERMINATED;
+			input.terminate();
 		}
 		
-		input.terminate();
 	}
 }

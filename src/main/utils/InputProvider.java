@@ -20,7 +20,7 @@ public class InputProvider implements Inputable {
 				
 			} catch (Exception e) {
 				scanner.nextLine();
-				throw new IllegalArgumentException("Ошибочный ввод!\nТребуется целое число!");
+				throw new IllegalArgumentException("Ошибочный ввод!\nТребуется положительное, натуральное число!");
 			}
 		}
 	}
@@ -33,7 +33,7 @@ public class InputProvider implements Inputable {
 			
 			} catch (Exception e) {
 				scanner.nextLine();
-				throw new IllegalArgumentException("Ошибочный ввод!\nТребуется целое или дробное число!");
+				throw new IllegalArgumentException("Ошибочный ввод!\nТребуется вещественное число!");
 			}
 		}
 	}
