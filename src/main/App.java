@@ -27,9 +27,12 @@ public class App {
 		
 		while (currentState != StateEnum.TERMINATED) {
 			switch (currentState) {
-				case StateEnum.RUN: { calculatorController.mainMenu(); }
-				case StateEnum.MAIN_MENU_PAGE: { calculatorController.mainMenu(); }
-				default: { return; }
+				case StateEnum.RUN: { currentState = calculatorController.mainMenu(); break; }
+				case StateEnum.MAIN_MENU_PAGE: { currentState = calculatorController.mainMenu(); break; }
+				case StateEnum.RECTANGLE_PAGE: { currentState = calculatorController.calculateRectangle(); break; }
+				case StateEnum.TRIANGLE_PAGE: { currentState = calculatorController.calculateTriangle(); break; }
+				case StateEnum.CIRCLE_PAGE: { currentState = calculatorController.calculateCircle(); break; }
+				default: { currentState = StateEnum.RETRY_ERROR; }
 			}
 		}
 		
