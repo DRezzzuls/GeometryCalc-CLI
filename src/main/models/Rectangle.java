@@ -18,7 +18,7 @@ public class Rectangle extends Shape {
 	
 	
 	// Проверка равенства сторон (нужно для квадрата)
-	protected void validQuadrate(double aSide, double bSide) {
+	public void validQuadrate(double aSide, double bSide) {
 		if (aSide != bSide) {
 			throw new IllegalArgumentException("Стороны прямоугольника не равны!\n");
 		}

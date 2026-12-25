@@ -21,8 +21,8 @@ public class Triangle extends Shape {
 	
 	
 	// Проверка валидности треугольника
-	protected void validTriangle(double aSide, double bSide, double cSide) {
-		if ((aSide + bSide < cSide) || (aSide + cSide < bSide) || (bSide + cSide < aSide)) {
+	public void validTriangle() {
+		if ((this.aSide + this.bSide < this.cSide) || (this.aSide + this.cSide < this.bSide) || (this.bSide + this.cSide < this.aSide)) {
 			throw new IllegalArgumentException("Заданный треугольник не может существовать!");
 		}
 	}

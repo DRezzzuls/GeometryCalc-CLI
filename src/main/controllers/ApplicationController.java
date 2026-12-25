@@ -56,6 +56,8 @@ public class ApplicationController {
 		System.out.print("Введите ширину стороны треугольника с: ");
 		triangle.setSideC(input.inputDouble());
 		
+		triangle.validTriangle();
+		
 		return StateEnum.TRIANGLE_CALC;
 	}
 	
