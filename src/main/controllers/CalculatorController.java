@@ -1,7 +1,6 @@
 package main.controllers;
 
 import main.utils.InputProvider;
-import main.enums.StateEnum;
 import main.models.*;
 import main.views.*;
 
@@ -14,15 +13,15 @@ public class CalculatorController {
 	
 	private final InputProvider input;
 	
-	private AppMenu appMenu;
+	private AppMenu appMenu = new AppMenu();
 	
-	private RectangleInfo rectangleInfo;
-	private TriangleInfo triangleInfo;
-	private CircleInfo circleInfo;
+	private RectangleInfo rectangleInfo = new RectangleInfo();
+	private TriangleInfo triangleInfo = new TriangleInfo();
+	private CircleInfo circleInfo = new CircleInfo();
 	
-	private Rectangle rectangle;
-	private Triangle triangle;
-	private Circle circle;
+	private Rectangle rectangle = new Rectangle();
+	private Triangle triangle = new Triangle();
+	private Circle circle = new Circle();
 	
 	
 	public CalculatorController(InputProvider input) {
@@ -52,6 +51,7 @@ public class CalculatorController {
 		System.out.print("Введите ширину стороны прямоугольника b: ");
 		rectangle.setSideB(input.inputDouble());
 		
+		rectangleInfo.calculateMenu();
 		
 		int choice = input.inputInt();
 		switch (choice) {
@@ -76,6 +76,8 @@ public class CalculatorController {
 		System.out.print("Введите ширину стороны треугольника с: ");
 		triangle.setSideC(input.inputDouble());
 		
+		triangleInfo.calculateMenu();
+		
 		int choice = input.inputInt();
 		switch (choice) {
 			case 1: { triangleInfo.perimeterInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.perimeter()); break; }
@@ -90,6 +92,8 @@ public class CalculatorController {
 	public void calculateCircle() {
 		System.out.print("Введите радиус окружности: ");
 		circle.setRadius(input.inputDouble());
+		
+		circleInfo.calculateMenu();
 		
 		int choice = input.inputInt();
 		switch (choice) {
