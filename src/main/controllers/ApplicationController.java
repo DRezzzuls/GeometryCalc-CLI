@@ -67,6 +67,4 @@ public class ApplicationController {
 		
 		return StateEnum.CIRCLE_CALC;
 	}
-	
-	
 }
