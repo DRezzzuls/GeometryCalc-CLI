@@ -26,7 +26,7 @@ public class Rectangle extends Shape {
 	
 	// Валидация отризательных параметров
 	protected void validAboveZero(double side) {
-		if (aSide < 0 || bSide < 0) {
+		if (side < 0) {
 			throw new IllegalArgumentException("Стороны прямоугольника не могут быть отрицательными!");
 		}
 	}

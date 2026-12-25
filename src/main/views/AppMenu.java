@@ -1,6 +1,5 @@
 package main.views;
 
-import java.lang.classfile.attribute.ExceptionsAttribute;
 
 /*
  * Класс AppMenu реализует CLI-интерфейс приложения. 
@@ -10,6 +9,7 @@ public class AppMenu {
 	
 	public void mainMenu() {
 		System.out.print(
+			"\n" +
 			"========================================\n" + 
 			"Rectangle CLI Calculator                \n" + 
 			"========================================\n" +
@@ -30,6 +30,7 @@ public class AppMenu {
 	// Вывод меню доступных расчетов по прямоугольнику (квадрату)
 	public void rectangleMenu() {
 		System.out.print(
+			"\n" +
 			"Выберите действие:\n" +
 			"1) Периметр\n" +
 			"2) Площадь\n" +
@@ -46,6 +47,7 @@ public class AppMenu {
 	// Вывод меню доступных расчетов по треугольнику
 	public void triangleMenu() {
 		System.out.print(
+			"\n" +
 			"Выберите действие:\n" +
 			"1) Периметр\n" +
 			"2) Площадь\n" +
@@ -60,6 +62,7 @@ public class AppMenu {
 	// Вывод меню доступных расчетов по окружности
 	public void circleMenu() {
 		System.out.print(
+			"\n" +
 			"Выберите действие:\n" +
 			"1) Длинна окружности\n" +
 			"2) Площадь\n" +
@@ -72,10 +75,10 @@ public class AppMenu {
 	}
 	
 	public void errorMessage(Exception e) {
-		System.out.println(e.getMessage());
+		System.out.println("\n" + e.getMessage() + "\n");
 	}
 	
 	public void retryErrorTerminateMessage() {
-		System.out.println("Превышен лимит ошибочного ввода!\n");
+		System.out.println("\nПревышен лимит ошибочного ввода!\n");
 	}
 }
