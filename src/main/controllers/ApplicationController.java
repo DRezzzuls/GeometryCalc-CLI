@@ -42,6 +42,8 @@ public class ApplicationController {
 		
 		System.out.print("Введите ширину стороны прямоугольника b: ");
 		rectangle.setSideB(input.inputDouble());
+		
+		return StateEnum.RECTANGLE_CALC;
 	}
 	
 	public StateEnum calculateTriangle() {
@@ -53,10 +55,14 @@ public class ApplicationController {
 		
 		System.out.print("Введите ширину стороны треугольника с: ");
 		triangle.setSideC(input.inputDouble());
+		
+		return StateEnum.TRIANGLE_CALC;
 	}
 	
 	public StateEnum calculateCircle() {
 		System.out.print("Введите радиус окружности: ");
 		circle.setRadius(input.inputDouble());
+	
+		return StateEnum.CIRCLE_CALC;
 	}
 }
