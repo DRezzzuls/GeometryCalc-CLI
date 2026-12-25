@@ -79,6 +79,7 @@ public class Rectangle extends Shape {
 
 	// Расчет вписанной окружности (только для квадрата)
 	public double inscribeCircle() {
+		validQuadrate(aSide, bSide);
 		return this.aSide / 2;
 	}
 }

@@ -20,18 +20,36 @@ public class Triangle extends Shape {
 	private double cSide;	
 	
 	
+	// Проверка валидности треугольника
+	protected void validTriangle(double aSide, double bSide, double cSide) {
+		if ((aSide + bSide < cSide) || (aSide + cSide < bSide) || (bSide + cSide < aSide)) {
+			throw new IllegalArgumentException("Заданный треугольник не может существовать!");
+		}
+	}
+	
+	// Проверка на значения > 0;
+	protected void validAboveZero(double side) {
+		if (side < 0) {
+			throw new IllegalArgumentException("Стороны треугольника не могут быть отрицательными!");
+		}
+	}
+	
+		
 	// Присвоить стороне a значение  
 	public void setSideA(double aSide) {
+		validAboveZero(aSide);
 		this.aSide = aSide;
 	}
 	
 	// Присвоить стороне b значение 
 	public void setSideB(double bSide) {
+		validAboveZero(bSide);
 		this.bSide = bSide;
 	}
 	
 	// Присвоить стороне c значение 
 	public void setSideC(double cSide) {
+		validAboveZero(cSide);
 		this.cSide = cSide;
 	}
 	
@@ -49,21 +67,6 @@ public class Triangle extends Shape {
 	// Получить сторону b
 	public double getSideC() {
 		return this.cSide;
-	}
-	
-	
-	// Проверка валидности треугольника
-	protected void validTriangle(double aSide, double bSide, double cSide) {
-		if ((aSide + bSide < cSide) || (aSide + cSide < bSide) || (bSide + cSide < aSide)) {
-			throw new IllegalArgumentException("Заданный треугольник не может существовать!");
-		}
-	}
-	
-	// Проверка на значения > 0;
-	protected void validAboveZero(double aSide, double bSide, double cSide) {
-		if (aSide < 0 || bSide < 0 || cSide < 0) {
-			throw new IllegalArgumentException("Стороны треугольника не могут быть отрицательными!");
-		}
 	}
 	
 		

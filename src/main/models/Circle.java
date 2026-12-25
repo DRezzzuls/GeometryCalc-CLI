@@ -14,22 +14,23 @@ public class Circle extends Shape {
 	private double radius;
 	
 	
+	// Проверка на значения > 0;
+	protected void validAboveZero(double radius) {
+		if (radius < 0) { 
+			throw new IllegalArgumentException("Радиус не может быть отрицательным!"); 
+		}
+	}
+	
+	
 	// Присвоить радиус окружности  
 	public void setRadius(double radius) {
+		validAboveZero(radius);
 		this.radius = radius;
 	}
 	
 	// Получить радиус окружности
 	public double getRadius() {
 		return this.radius;
-	}
-	
-	
-	// Проверка на значения > 0;
-	protected void validAboveZero(double radius) {
-		if (radius < 0) { 
-			throw new IllegalArgumentException("Радиус не может быть отрицательным!"); 
-		}
 	}
 	
 	
