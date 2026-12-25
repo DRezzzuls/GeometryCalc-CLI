@@ -38,6 +38,8 @@ public class ApplicationController {
 		System.out.print("Введите ширину стороны прямоугольника b: ");
 		rectangle.setSideB(input.inputDouble());
 		
+		appMenu.rectangleMenu();
+		
 		return StateEnum.RECTANGLE_CALC;
 	}
 	
@@ -51,6 +53,8 @@ public class ApplicationController {
 		System.out.print("Введите ширину стороны треугольника с: ");
 		triangle.setSideC(input.inputDouble());
 		
+		appMenu.triangleMenu();
+		
 		return StateEnum.TRIANGLE_CALC;
 	}
 	
@@ -58,6 +62,8 @@ public class ApplicationController {
 		System.out.print("Введите радиус окружности: ");
 		circle.setRadius(input.inputDouble());
 	
+		appMenu.circleMenu();
+		
 		return StateEnum.CIRCLE_CALC;
 	}
 }

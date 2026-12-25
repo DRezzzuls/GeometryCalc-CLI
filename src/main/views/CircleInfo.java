@@ -8,21 +8,6 @@ import main.utils.Calculatable;
 
 public class CircleInfo implements Calculatable {
 
-	// Вывод меню доступных расчетов
-	@Override
-	public void calculateMenu() {
-		System.out.print(
-			"Выберите действие:\n" +
-			"1) Длинна окружности\n" +
-			"2) Площадь\n" +
-			"3) Диаметр\n" +
-			"4) Ввести новые параметры\n" +
-			"5) Выход\n" +
-			"\n" +
-			"Ваш выбор: "
-		);
-	}
-	
 	// Форматированный вывод параметров фигуры
 	public void info(double radius) {
 		System.out.printf(
