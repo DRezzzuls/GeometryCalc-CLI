@@ -2,14 +2,14 @@ package main.policys;
 
 
 public class RetryAttempts {
-	static int retry = 0;
-	static int attempts;
+	private int retry = 0;
+	private int attempts;
 	
-	public boolean canRetry(int attempts) {
-		return ++retry >= attempts;
+	public boolean canRetry() {
+		return ++this.retry >= this.attempts;
 	}
 	
 	public void reset() {
-		retry = 0;
+		this.retry = 0;
 	}
 }

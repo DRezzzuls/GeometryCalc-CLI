@@ -1,6 +1,7 @@
 package main.controllers;
 
 import main.utils.InputProvider;
+import main.policys.RetryAttempts;
 import main.enums.StateEnum;
 import main.models.*;
 import main.views.*;
@@ -13,7 +14,7 @@ import main.views.*;
 public class CalculatorController {
 	
 	private final InputProvider input;
-
+	private final RetryAttempts retryAttempts = new RetryAttempts();
 	private RectangleInfo rectangleInfo = new RectangleInfo();
 	private TriangleInfo triangleInfo = new TriangleInfo();
 	private CircleInfo circleInfo = new CircleInfo();	
@@ -24,21 +25,30 @@ public class CalculatorController {
 	}
 	
 	public StateEnum calculateRectangle(Rectangle rectangle) {
-		appMenu.rectangleMenu();
-		
-		int choice = input.inputInt();
-		switch (choice) {
-			case 1: { rectangleInfo.perimeterInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.perimeter()); break; }
-			case 2: { rectangleInfo.areaInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.area()); break; }
-			case 3: { rectangleInfo.diagonalInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.diagonal()); break; }
-			case 4: { rectangleInfo.circumscribeCircleInfo(rectangle.diagonal(), rectangle.circumscribeCircle()); break; }
-			case 5: { rectangleInfo.inscribeCircleInfo(rectangle.getSideA(), rectangle.inscribeCircle()); break; }
-			case 6: { return StateEnum.RECTANGLE_PAGE; }
-			case 7: { return StateEnum.MAIN_MENU_PAGE; }
-			default: { return StateEnum.RETRY_ERROR; }
+		try {
+			appMenu.rectangleMenu();
+			
+			int choice = input.inputInt();
+			switch (choice) {
+				case 1: { rectangleInfo.perimeterInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.perimeter()); break; }
+				case 2: { rectangleInfo.areaInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.area()); break; }
+				case 3: { rectangleInfo.diagonalInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.diagonal()); break; }
+				case 4: { rectangleInfo.circumscribeCircleInfo(rectangle.diagonal(), rectangle.circumscribeCircle()); break; }
+				case 5: { rectangleInfo.inscribeCircleInfo(rectangle.getSideA(), rectangle.inscribeCircle()); break; }
+				case 6: { return StateEnum.RECTANGLE_PAGE; }
+				case 7: { return StateEnum.MAIN_MENU_PAGE; }
+				default: { return StateEnum.RETRY_ERROR; }
+			}
+			
+			return StateEnum.RECTANGLE_CALC;
+			
+		} catch(Exception e) {
+			if (retryAttempts.canRetry()) {
+				return StateEnum.RECTANGLE_CALC;
+			}
+			
+			return StateEnum.TERMINATED;
 		}
-		
-		return StateEnum.RECTANGLE_CALC;
 	}
 	
 	public StateEnum calculateTriangle(Triangle triangle) {
