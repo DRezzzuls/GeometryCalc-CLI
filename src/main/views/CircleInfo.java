@@ -1,12 +1,11 @@
 package main.views;
 
-import main.utils.Calculatable;
 
 /* Класс CircleInfo является CLI-представлением 
  * по расчитанным параметрам окружностей.
  */
 
-public class CircleInfo implements Calculatable {
+public class CircleInfo {
 
 	// Форматированный вывод параметров фигуры
 	public void info(double radius) {

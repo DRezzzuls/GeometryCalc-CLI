@@ -1,12 +1,11 @@
 package main.views;
 
-import main.utils.Calculatable;
 
 /* Класс TriangleInfo является CLI-представлением 
  * по расчитанным параметрам треугольника.
  */
 
-public class TriangleInfo implements Calculatable {
+public class TriangleInfo {
 	
 	// Форматированный вывод параметров фигуры
 	public void info(double aSide, double bSide, double cSide) {

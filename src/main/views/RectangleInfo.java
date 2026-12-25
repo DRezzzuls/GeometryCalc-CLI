@@ -1,12 +1,11 @@
 package main.views;
 
-import main.utils.Calculatable;
 
 /* Класс RectangleInfo является CLI-представлением 
  * по расчитанным параметрам прямоугольника.
  */
 
-public class RectangleInfo implements Calculatable {
+public class RectangleInfo {
 	
 	// Форматированный вывод параметров фигуры
 	public void info(double aSide, double bSide) {

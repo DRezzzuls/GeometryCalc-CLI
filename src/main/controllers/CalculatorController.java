@@ -17,12 +17,15 @@ public class CalculatorController {
 	private RectangleInfo rectangleInfo = new RectangleInfo();
 	private TriangleInfo triangleInfo = new TriangleInfo();
 	private CircleInfo circleInfo = new CircleInfo();	
+	private AppMenu appMenu = new AppMenu();
 	
 	public CalculatorController(InputProvider input) {
 		this.input = input;
 	}
 	
 	public StateEnum calculateRectangle(Rectangle rectangle) {
+		appMenu.rectangleMenu();
+		
 		int choice = input.inputInt();
 		switch (choice) {
 			case 1: { rectangleInfo.perimeterInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.perimeter()); break; }
@@ -39,6 +42,8 @@ public class CalculatorController {
 	}
 	
 	public StateEnum calculateTriangle(Triangle triangle) {
+		appMenu.triangleMenu();
+		
 		int choice = input.inputInt();
 		switch (choice) {
 			case 1: { triangleInfo.perimeterInfo(triangle.getSideA(), triangle.getSideB(), triangle.getSideC(), triangle.perimeter()); break; }
@@ -53,6 +58,8 @@ public class CalculatorController {
 	}
 	
 	public StateEnum calculateCircle(Circle circle) {
+		appMenu.circleMenu();
+		
 		int choice = input.inputInt();
 		switch (choice) {
 			case 1: { circleInfo.lengthCircleInfo(circle.getRadius(), circle.lengthCircle()); break; }
