@@ -22,6 +22,7 @@ public class CalculatorController {
 	
 	public CalculatorController(InputProvider input) {
 		this.input = input;
+		retryAttempts.setAttempts(5);
 	}
 	
 	public StateEnum calculateRectangle(Rectangle rectangle) {
