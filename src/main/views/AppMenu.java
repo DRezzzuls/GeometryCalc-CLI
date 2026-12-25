@@ -68,4 +68,12 @@ public class AppMenu {
 			"Ваш выбор: "
 		);
 	}
+	
+	public void retryErrorMessage() {
+		System.out.println("Ошибочный ввод! Повторите попытку.\n");
+	}
+	
+	public void retryErrorTerminateMessage() {
+		System.out.println("Превышен лимит ошибочного ввода!\n");
+	}
 }

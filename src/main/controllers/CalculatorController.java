@@ -44,9 +44,10 @@ public class CalculatorController {
 			
 		} catch(Exception e) {
 			if (retryAttempts.canRetry()) {
+				appMenu.retryErrorMessage();
 				return StateEnum.RECTANGLE_CALC;
 			}
-			
+			appMenu.retryErrorTerminateMessage();
 			return StateEnum.TERMINATED;
 		}
 	}
