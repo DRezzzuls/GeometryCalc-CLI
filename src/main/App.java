@@ -7,7 +7,6 @@ import main.enums.*;
 import main.models.Rectangle;
 import main.models.Circle;
 import main.models.Triangle;
-import main.policys.RetryAttempts;
 import main.utils.InputProvider;
 
 /* Точка входа в приложение.

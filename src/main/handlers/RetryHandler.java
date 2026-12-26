@@ -1,7 +1,8 @@
-package main.errors;
+package main.handlers;
 
 
-public class RetryError {
+public class RetryHandler {
+	
 	public Exception retryError() throws Exception {
 		throw new Exception("Ошибочный ввод!");
 	}

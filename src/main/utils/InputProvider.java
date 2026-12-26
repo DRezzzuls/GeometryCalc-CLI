@@ -14,7 +14,6 @@ public class InputProvider implements Inputable {
 	
 	@Override
 	public int inputInt() {
-
 		try {
 			return scanner.nextInt();
 			
@@ -23,7 +22,6 @@ public class InputProvider implements Inputable {
 			throw new IllegalArgumentException("Ошибочный ввод!\nТребуется положительное, натуральное число!");
 		}
 	}
-
 	
 	@Override
 	public double inputDouble(){
