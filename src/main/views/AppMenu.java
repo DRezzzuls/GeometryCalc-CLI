@@ -74,10 +74,6 @@ public class AppMenu {
 		);
 	}
 	
-	public void errorMessage(Exception e) {
-		System.out.println("\n" + e.getMessage() + "\n");
-	}
-	
 	public void errorMessage(String message) {
 		System.out.println("\n" + message + "\n");
 	}

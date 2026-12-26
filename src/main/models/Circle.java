@@ -39,15 +39,10 @@ public class Circle extends Shape {
 	public double area() {
 		return Math.PI * Math.pow(this.radius, 2);
 	}
-	
+
 	// Расчет периметра окружности
 	@Override
 	public double perimeter() {
-		return 0;
-	}
-	
-	// Расчет длинны окружности
-	public double lengthCircle() {
 		return 2 * Math.PI * this.radius;
 	}
 	
