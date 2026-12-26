@@ -52,7 +52,7 @@ public class App {
 				case StateEnum.RECTANGLE_CALC: { currentState = calculatorController.calculateRectangle(rectangle); break; }
 				case StateEnum.TRIANGLE_CALC: { currentState = calculatorController.calculateTriangle(triangle); break; }
 				case StateEnum.CIRCLE_CALC: { currentState = calculatorController.calculateCircle(circle); break; }
-				default: { return; }
+				default: { retryHandler.handle("неопознанное состояние: " + currentState, currentState); }
 			}
 		}
 	
