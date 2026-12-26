@@ -1,7 +1,6 @@
 package main.controllers;
 
 import main.utils.InputProvider;
-import main.policys.RetryAttempts;
 import main.enums.StateEnum;
 import main.handlers.RetryHandler;
 import main.models.*;
@@ -47,13 +46,7 @@ public class CalculatorController {
 			return StateEnum.RECTANGLE_CALC;
 			
 		} catch(Exception e) {
-			if (retryAttempts.canRetry()) {
-				appMenu.errorMessage(e);
-				return StateEnum.RECTANGLE_CALC;
-			}
-			
-			appMenu.retryErrorTerminateMessage();
-			return StateEnum.TERMINATED;
+			return retryHandler.handle(e, StateEnum.RECTANGLE_CALC);
 		}
 	}
 	
@@ -74,13 +67,7 @@ public class CalculatorController {
 			return StateEnum.TRIANGLE_CALC;
 			
 		} catch(Exception e) {
-			if (retryAttempts.canRetry()) {
-				appMenu.errorMessage(e);
-				return StateEnum.RECTANGLE_CALC;
-			}
-			
-			appMenu.retryErrorTerminateMessage();
-			return StateEnum.TERMINATED;
+			return retryHandler.handle(e, StateEnum.TRIANGLE_CALC);
 		}
 	}
 	
@@ -101,13 +88,7 @@ public class CalculatorController {
 			return StateEnum.CIRCLE_CALC;
 			
 		} catch(Exception e) {
-			if (retryAttempts.canRetry()) {
-				appMenu.errorMessage(e);
-				return StateEnum.RECTANGLE_CALC;
-			}
-			
-			appMenu.retryErrorTerminateMessage();
-			return StateEnum.TERMINATED;
+			return retryHandler.handle(e, StateEnum.CIRCLE_CALC);
 		}
 	}
 }
