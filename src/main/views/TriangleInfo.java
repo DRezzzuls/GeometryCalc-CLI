@@ -22,6 +22,18 @@ public class TriangleInfo {
 		);
 	}
 	
+	public void inputSideAMessage() {
+		System.out.print("Введите длину стороны прямоугольника a: ");
+	}
+	
+	public void inputSideBMessage() {
+		System.out.print("Введите длину стороны прямоугольника b: ");
+	}
+	
+	public void inputSideCMessage() {
+		System.out.print("Введите длину стороны прямоугольника c: ");
+	}
+	
 	// Форматированный вывод параметров фигуры
 	public void info(double aSide, double bSide, double cSide) {
 		System.out.printf(

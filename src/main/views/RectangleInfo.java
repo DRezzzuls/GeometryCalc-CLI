@@ -24,6 +24,14 @@ public class RectangleInfo {
 		);
 	}
 	
+	public void inputSideAMessage() {
+		System.out.print("Введите длину стороны прямоугольника a: ");
+	}
+	
+	public void inputSideBMessage() {
+		System.out.print("Введите длину стороны прямоугольника b: ");
+	}
+	
 	// Форматированный вывод параметров фигуры
 	public void info(double aSide, double bSide) {
 		System.out.printf(

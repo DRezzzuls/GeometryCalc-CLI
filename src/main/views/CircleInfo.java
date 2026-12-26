@@ -21,6 +21,10 @@ public class CircleInfo {
 			"Ваш выбор: "
 		);
 	}
+	
+	public void inputRadiusMessage() {
+		System.out.print("Введите длину стороны прямоугольника b: ");
+	}
 
 	// Форматированный вывод параметров фигуры
 	public void info(double radius) {
