@@ -4,13 +4,10 @@ package main.enums;
 /* Перечисление валидных состояний приложения */
 
 public enum StateEnum {
-	INTERRUPT,
 	TERMINATED,
-	RETRY_ERROR,
 	
 	MAIN_MENU_PAGE,
 	RECTANGLE_PAGE,
-	QUADRATE_PAGE,
 	TRIANGLE_PAGE,
 	CIRCLE_PAGE,
 	
