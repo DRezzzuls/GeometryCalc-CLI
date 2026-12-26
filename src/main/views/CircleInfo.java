@@ -46,7 +46,7 @@ public class CircleInfo {
 	}
 	
 	// Форматированный вывод расчетов длинны
-	public void lengthCircleInfo(double radius, double length) {
+	public void perimeterInfo(double radius, double length) {
 		System.out.printf(
 			"\nДлинна окружности:\n" +
 			"С = 2 * PI * r = 2 * 3.14 * %.2f = %.2f\n",

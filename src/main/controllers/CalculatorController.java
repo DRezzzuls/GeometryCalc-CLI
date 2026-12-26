@@ -73,7 +73,7 @@ public class CalculatorController {
 			
 			int choice = input.inputInt();
 			switch (choice) {
-				case 1: { circleInfo.lengthCircleInfo(circle.getRadius(), circle.lengthCircle()); break; }
+				case 1: { circleInfo.perimeterInfo(circle.getRadius(), circle.perimeter()); break; }
 				case 2: { circleInfo.areaInfo(circle.getRadius(), circle.area()); break; }
 				case 3: { circleInfo.diameterInfo(circle.getRadius(), circle.diamerer()); break; }
 				case 4: { return StateEnum.CIRCLE_PAGE; }

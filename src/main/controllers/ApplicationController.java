@@ -69,7 +69,7 @@ public class ApplicationController {
 			return StateEnum.RECTANGLE_CALC;
 		
 		} catch(Exception e) {
-			return retryHandler.handle(e.getMessage(), StateEnum.RECTANGLE_PAGE);
+			return retryHandler.handle(e.getMessage(), StateEnum.QUADRATE_PAGE);
 		}
 	}
 	

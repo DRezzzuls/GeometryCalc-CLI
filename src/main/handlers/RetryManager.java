@@ -4,16 +4,24 @@ package main.handlers;
 import main.enums.StateEnum;
 import main.policys.RetryAttempts;
 
-public class RetryHandler {
+public class RetryManager {
+	private int retry = 0;
+	private int attempts;
 	
-	private final RetryAttempts retryAttempts;
+	public RetryManager(int attempts) {
+		this.attempts = attempts;
+	}
 	
-	public RetryHandler(RetryAttempts retryAttempts) {
-		this.retryAttempts = retryAttempts;
+	public boolean canRetry() {
+		return ++this.retry <= this.attempts;
+	}
+	
+	public void reset() {
+		this.retry = 0;
 	}
 	
 	public StateEnum handle(String message, StateEnum stateFrom) {
-		if (retryAttempts.canRetry()) {
+		if (this.canRetry()) {
 			System.out.println(message);
 			return stateFrom;
 		}
