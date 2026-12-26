@@ -26,17 +26,4 @@ public class AppMenu {
 			"Ваш выбор: "
 		);
 	}
-	
-	public void errorMessage(String message) {
-		System.out.println("\n" + message + "\n");
-	}
-	
-	public void retryErrorTerminateMessage() {
-		System.out.println(
-			"\n" +
-			"Превышен лимит ошибочного ввода!\n" +
-			"Завершение работы прриложения..." +
-			"\n"
-		);
-	}
 }
