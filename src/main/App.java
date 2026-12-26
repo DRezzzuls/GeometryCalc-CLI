@@ -44,9 +44,11 @@ public class App {
 	
 	public static StateEnum currentState;
 	
-	public static void main(String[] args) {
-		retryAttempts.setAttempts(5);
+	public App() {
 		
+	}
+	
+	public static void main(String[] args) {
 		currentState = StateEnum.MAIN_MENU_PAGE;
 		
 		while (currentState != StateEnum.TERMINATED) {

@@ -5,7 +5,7 @@ public class RetryAttempts {
 	private int retry = 0;
 	private int attempts;
 	
-	public void setAttempts(int attempts) {
+	public RetryAttempts(int attempts) {
 		this.attempts = attempts;
 	}
 	
