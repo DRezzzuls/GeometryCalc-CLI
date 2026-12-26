@@ -78,15 +78,15 @@ public class ApplicationController {
 	public StateEnum inputValueTriangle(Triangle triangle, TriangleInfo triangleInfo) {
 		try {
 			triangleInfo.inputSideAMessage();
-			double aSide = input.inputDouble();
+			triangle.setSideA(input.inputDouble());
 			
 			triangleInfo.inputSideBMessage();
-			double bSide = input.inputDouble();
+			triangle.setSideB(input.inputDouble());
 			
 			triangleInfo.inputSideCMessage();
-			double cSide = input.inputDouble();
+			triangle.setSideC(input.inputDouble());
 			
-			triangle.setSides(aSide, bSide, cSide);
+			triangle.validTriangle();
 			
 			retryManager.reset();
 			return StateEnum.TRIANGLE_CALC;
