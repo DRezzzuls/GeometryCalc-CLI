@@ -41,7 +41,7 @@ public class App {
 	private final ApplicationController applicationController;
 	private final CalculatorController calculatorController;
 	
-	public StateEnum currentState = StateEnum.MAIN_MENU_PAGE;
+	private StateEnum currentState = StateEnum.MAIN_MENU_PAGE;
 	
 	public App() {
 		this.input = new InputProvider();

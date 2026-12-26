@@ -1,5 +1,6 @@
 package main.models;
 
+import com.sun.tools.javac.comp.ThisEscapeAnalyzer;
 
 /* Класс Triangle родительский абстрактный класс Shape.
  * 1) Использует методы родительского класса для расчетов.
@@ -34,6 +35,12 @@ public class Triangle extends Shape {
 		}
 	}
 	
+	// Проверка на значения > 0;
+	protected void validAboveZero(double aSide, double bSide, double cSide) {
+		if (aSide <= 0 || bSide <= 0 || cSide <= 0) {
+			throw new IllegalArgumentException("Стороны треугольника не могут быть отрицательными!");
+		}
+	}
 		
 	// Присвоить стороне a значение  
 	public void setSideA(double aSide) {
@@ -50,6 +57,14 @@ public class Triangle extends Shape {
 	// Присвоить стороне c значение 
 	public void setSideC(double cSide) {
 		validAboveZero(cSide);
+		this.cSide = cSide;
+	}
+	
+	public void setSides(double aSide, double bSide, double cSide) {
+		validAboveZero(aSide, bSide, cSide);
+		validTriangle();
+		this.aSide = aSide;
+		this.bSide = bSide;
 		this.cSide = cSide;
 	}
 	
