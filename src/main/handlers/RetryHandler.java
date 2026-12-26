@@ -3,25 +3,28 @@ package main.handlers;
 
 import main.enums.StateEnum;
 import main.policys.*;
-import main.views.AppMenu;
 
 public class RetryHandler {
 	
 	private final RetryAttempts retryAttempts;
-	private final AppMenu appMenu;
 	
-	public RetryHandler(RetryAttempts retryAttempts, AppMenu appMenu) {
+	public RetryHandler(RetryAttempts retryAttempts) {
 		this.retryAttempts = retryAttempts;
-		this.appMenu = appMenu;
 	}
 	
 	public StateEnum handle(String message, StateEnum stateFrom) {
 		if (retryAttempts.canRetry()) {
-			appMenu.errorMessage(message);
+			System.out.println(message);
 			return stateFrom;
 		}
 		
-		appMenu.retryErrorTerminateMessage();
+		System.out.println(
+			"\n" +
+			"Превышен лимит ошибочного ввода!\n" +
+			"Завершение работы прриложения..." +
+			"\n"
+		);
+		
 		return StateEnum.TERMINATED;
 	}
 }
