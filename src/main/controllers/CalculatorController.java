@@ -1,6 +1,8 @@
 package main.controllers;
 
 import main.utils.InputProvider;
+import main.dispatchers.RectangleDispatcher;
+import main.enums.DispatcherEnum;
 import main.enums.StateEnum;
 import main.handlers.RetryManager;
 import main.models.*;
@@ -14,10 +16,12 @@ import main.views.*;
 public class CalculatorController {
 	
 	private final InputProvider input;
+	private final RectangleDispatcher rectangleDispatcher;
 	private final RetryManager retryManager;	
 	
-	public CalculatorController(InputProvider input, RetryManager retryManager) {
+	public CalculatorController(InputProvider input, RectangleDispatcher rectangleDispatcher, RetryManager retryManager) {
 		this.input = input;
+		this.rectangleDispatcher = rectangleDispatcher;
 		this.retryManager = retryManager;
 	}
 	
@@ -26,17 +30,15 @@ public class CalculatorController {
 			rectangleInfo.rectangleMenu();
 			
 			int choice = input.inputInt();
-			switch (choice) {
-				case 1: { rectangleInfo.perimeterInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.perimeter()); break; }
-				case 2: { rectangleInfo.areaInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.area()); break; }
-				case 3: { rectangleInfo.diagonalInfo(rectangle.getSideA(), rectangle.getSideB(), rectangle.diagonal()); break; }
-				case 4: { rectangleInfo.circumscribeCircleInfo(rectangle.diagonal(), rectangle.circumscribeCircle()); break; }
-				case 5: { rectangleInfo.inscribeCircleInfo(rectangle.getSideA(), rectangle.inscribeCircle()); break; }
-				case 6: { return StateEnum.RECTANGLE_PAGE; }
-				case 7: { return StateEnum.MAIN_MENU_PAGE; }
-				default: { return retryManager.handle("Пункт " + choice + " в меню отсутствует", StateEnum.RECTANGLE_CALC); }
-			}
 			
+			DispatcherEnum result = rectangleDispatcher.dispatcher(choice);
+			switch (result) {
+				case DispatcherEnum.REFORMED: { break; }
+				case DispatcherEnum.NEW_PARAMS: { return StateEnum.RECTANGLE_PAGE; }
+				case DispatcherEnum.EXIT_DISPATCHER: { return StateEnum.MAIN_MENU_PAGE; }
+				case DispatcherEnum.INPUT_INCORRECT: { return retryManager.handle("Пункт " + choice + " в меню отсутствует", StateEnum.RECTANGLE_CALC); }
+			}
+					
 			retryManager.reset();
 			input.hasInputAccept();
 			return StateEnum.RECTANGLE_CALC;

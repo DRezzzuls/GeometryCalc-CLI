@@ -27,6 +27,6 @@ public class RectangleDispatcher {
 			default: { return DispatcherEnum.INPUT_INCORRECT; }
 		}
 		
-		return DispatcherEnum.EXIT_DISPATCHER;
+		return DispatcherEnum.REFORMED;
 	}
 }

@@ -1,6 +1,5 @@
 package main.models;
 
-import com.sun.tools.javac.comp.ThisEscapeAnalyzer;
 
 /* Класс Triangle родительский абстрактный класс Shape.
  * 1) Использует методы родительского класса для расчетов.
