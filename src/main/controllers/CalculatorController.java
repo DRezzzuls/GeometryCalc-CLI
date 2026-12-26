@@ -37,6 +37,7 @@ public class CalculatorController {
 				default: { return retryHandler.handle("Пункт " + choice + " в меню отсутствует", StateEnum.RECTANGLE_CALC); }
 			}
 			
+			input.hasInputAccept();
 			return StateEnum.RECTANGLE_CALC;
 			
 		} catch(Exception e) {
@@ -58,6 +59,7 @@ public class CalculatorController {
 				default: { return retryHandler.handle("Пункт " + choice + " в меню отсутствует", StateEnum.TRIANGLE_CALC); }
 			}
 			
+			input.hasInputAccept();
 			return StateEnum.TRIANGLE_CALC;
 			
 		} catch(Exception e) {
@@ -79,6 +81,7 @@ public class CalculatorController {
 				default: { return retryHandler.handle("Пункт " + choice + " в меню отсутствует", StateEnum.CIRCLE_CALC); }
 			}
 			
+			input.hasInputAccept();
 			return StateEnum.CIRCLE_CALC;
 			
 		} catch(Exception e) {
