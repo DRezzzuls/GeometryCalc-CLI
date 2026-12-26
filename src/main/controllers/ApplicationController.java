@@ -3,6 +3,9 @@ package main.controllers;
 import main.utils.InputProvider;
 import main.enums.StateEnum;
 import main.views.AppMenu;
+import main.views.CircleInfo;
+import main.views.RectangleInfo;
+import main.views.TriangleInfo;
 import main.models.Circle;
 import main.models.Rectangle;
 import main.models.Triangle;
@@ -44,12 +47,12 @@ public class ApplicationController {
 		}
 	}
 	
-	public StateEnum inputValueRectangle(Rectangle rectangle) {
+	public StateEnum inputValueRectangle(Rectangle rectangle, RectangleInfo rectangleInfo) {
 		try {
-			System.out.print("Введите длину стороны прямоугольника a: ");
+			rectangleInfo.inputSideAMessage();
 			rectangle.setSideA(input.inputDouble());
 			
-			System.out.print("Введите ширину стороны прямоугольника b: ");
+			rectangleInfo.inputSideBMessage();
 			rectangle.setSideB(input.inputDouble());
 			
 			return StateEnum.RECTANGLE_CALC;
@@ -59,15 +62,15 @@ public class ApplicationController {
 		}
 	}
 	
-	public StateEnum inputValueTriangle(Triangle triangle) {
+	public StateEnum inputValueTriangle(Triangle triangle, TriangleInfo triangleInfo) {
 		try {
-			System.out.print("Введите длину стороны треугольника a: ");
+			triangleInfo.inputSideAMessage();
 			triangle.setSideA(input.inputDouble());
 			
-			System.out.print("Введите ширину стороны треугольника b: ");
+			triangleInfo.inputSideBMessage();
 			triangle.setSideB(input.inputDouble());
 			
-			System.out.print("Введите ширину стороны треугольника с: ");
+			triangleInfo.inputSideCMessage();
 			triangle.setSideC(input.inputDouble());
 			
 			triangle.validTriangle();
@@ -79,9 +82,9 @@ public class ApplicationController {
 		}
 	}
 	
-	public StateEnum inputValueCircle(Circle circle) {
+	public StateEnum inputValueCircle(Circle circle, CircleInfo circleInfo) {
 		try {
-			System.out.print("Введите радиус окружности: ");
+			circleInfo.inputRadiusMessage();
 			circle.setRadius(input.inputDouble());
 			
 			return StateEnum.CIRCLE_CALC;

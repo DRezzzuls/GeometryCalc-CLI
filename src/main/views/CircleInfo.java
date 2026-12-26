@@ -23,7 +23,7 @@ public class CircleInfo {
 	}
 	
 	public void inputRadiusMessage() {
-		System.out.print("Введите длину стороны прямоугольника b: ");
+		System.out.print("Введите радиус окружности: ");
 	}
 
 	// Форматированный вывод параметров фигуры

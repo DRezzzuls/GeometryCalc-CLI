@@ -11,6 +11,9 @@ import main.models.Triangle;
 import main.policys.RetryAttempts;
 import main.utils.InputProvider;
 import main.views.AppMenu;
+import main.views.CircleInfo;
+import main.views.RectangleInfo;
+import main.views.TriangleInfo;
 
 /* Точка входа в приложение.
  * 1) Создает экземпляр класса InputProvider (обертка вокруг объекта потока Scanner).
@@ -28,12 +31,17 @@ public class App {
 	private static RetryAttempts retryAttempts = new RetryAttempts();
 	private static RetryHandler retryHandler = new RetryHandler(retryAttempts, appMenu);
 	
-	private static ApplicationController applicationController = new ApplicationController(input, appMenu, retryHandler);
-	private static CalculatorController calculatorController = new CalculatorController(input, appMenu, retryHandler);
+	private static Rectangle rectangle = new Rectangle();
+	private static Triangle triangle = new Triangle();
+	private static Circle circle = new Circle();
+
+	private static RectangleInfo rectangleInfo = new RectangleInfo();
+	private static TriangleInfo triangleInfo = new TriangleInfo();
+	private static CircleInfo circleInfo = new CircleInfo();	
 	
-	static Rectangle rectangle = new Rectangle();
-	static Triangle triangle = new Triangle();
-	static Circle circle = new Circle();
+	private static ApplicationController applicationController = new ApplicationController(input, appMenu, retryHandler);
+	private static CalculatorController calculatorController = new CalculatorController(input, retryHandler);
+	
 	
 	public static StateEnum currentState;
 	
@@ -45,12 +53,12 @@ public class App {
 		while (currentState != StateEnum.TERMINATED) {
 			switch (currentState) {
 				case StateEnum.MAIN_MENU_PAGE: { currentState = applicationController.mainMenu(); break; }
-				case StateEnum.RECTANGLE_PAGE: { currentState = applicationController.inputValueRectangle(rectangle); break; }
-				case StateEnum.TRIANGLE_PAGE: { currentState = applicationController.inputValueTriangle(triangle); break; }
-				case StateEnum.CIRCLE_PAGE: { currentState = applicationController.inputValueCircle(circle); break; }
-				case StateEnum.RECTANGLE_CALC: { currentState = calculatorController.calculateRectangle(rectangle); break; }
-				case StateEnum.TRIANGLE_CALC: { currentState = calculatorController.calculateTriangle(triangle); break; }
-				case StateEnum.CIRCLE_CALC: { currentState = calculatorController.calculateCircle(circle); break; }
+				case StateEnum.RECTANGLE_PAGE: { currentState = applicationController.inputValueRectangle(rectangle, rectangle); break; }
+				case StateEnum.TRIANGLE_PAGE: { currentState = applicationController.inputValueTriangle(triangle, triangleInfo); break; }
+				case StateEnum.CIRCLE_PAGE: { currentState = applicationController.inputValueCircle(circle, circleInfo); break; }
+				case StateEnum.RECTANGLE_CALC: { currentState = calculatorController.calculateRectangle(rectangle, rectangleInfo); break; }
+				case StateEnum.TRIANGLE_CALC: { currentState = calculatorController.calculateTriangle(triangle, triangleInfo); break; }
+				case StateEnum.CIRCLE_CALC: { currentState = calculatorController.calculateCircle(circle, circleInfo); break; }
 				default: { currentState = retryHandler.handle("Неопознанное состояние: " + currentState, StateEnum.MAIN_MENU_PAGE); }
 			}
 		}

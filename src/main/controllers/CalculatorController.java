@@ -14,22 +14,16 @@ import main.views.*;
 public class CalculatorController {
 	
 	private final InputProvider input;
-	private final RetryHandler retryHandler;
-	private final AppMenu appMenu;
-	private final RectangleInfo rectangleInfo = new RectangleInfo();
-	private final TriangleInfo triangleInfo = new TriangleInfo();
-	private final CircleInfo circleInfo = new CircleInfo();	
+	private final RetryHandler retryHandler;	
 	
-	
-	public CalculatorController(InputProvider input, AppMenu appMenu, RetryHandler retryHandler) {
+	public CalculatorController(InputProvider input, RetryHandler retryHandler) {
 		this.input = input;
-		this.appMenu = appMenu;
 		this.retryHandler = retryHandler;
 	}
 	
-	public StateEnum calculateRectangle(Rectangle rectangle) {
+	public StateEnum calculateRectangle(Rectangle rectangle, RectangleInfo rectangleInfo) {
 		try {
-			appMenu.rectangleMenu();
+			rectangleInfo.rectangleMenu();
 			
 			int choice = input.inputInt();
 			switch (choice) {
@@ -50,9 +44,9 @@ public class CalculatorController {
 		}
 	}
 	
-	public StateEnum calculateTriangle(Triangle triangle) {
+	public StateEnum calculateTriangle(Triangle triangle, TriangleInfo triangleInfo) {
 		try {
-			appMenu.triangleMenu();
+			triangleInfo.triangleMenu();
 			
 			int choice = input.inputInt();
 			switch (choice) {
@@ -71,9 +65,9 @@ public class CalculatorController {
 		}
 	}
 	
-	public StateEnum calculateCircle(Circle circle) {
+	public StateEnum calculateCircle(Circle circle, CircleInfo circleInfo) {
 		try {
-			appMenu.circleMenu();
+			circleInfo.circleMenu();
 			
 			int choice = input.inputInt();
 			switch (choice) {
