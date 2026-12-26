@@ -32,6 +32,10 @@ public class RectangleInfo {
 		System.out.print("Введите длину стороны прямоугольника b: ");
 	}
 	
+	public void inputSideQuadrateMessage() {
+		System.out.print("Введите длину стороны квадрата: ");
+	}
+	
 	// Форматированный вывод параметров фигуры
 	public void info(double aSide, double bSide) {
 		System.out.printf(

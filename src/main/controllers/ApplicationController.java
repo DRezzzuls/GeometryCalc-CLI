@@ -34,7 +34,7 @@ public class ApplicationController {
 			int choice = input.inputInt();
 			switch (choice) {
 				case 1: { return StateEnum.RECTANGLE_PAGE; }
-				case 2: { return StateEnum.RECTANGLE_PAGE; }
+				case 2: { return StateEnum.QUADRATE_PAGE; }
 				case 3: { return StateEnum.TRIANGLE_PAGE; }
 				case 4: { return StateEnum.CIRCLE_PAGE; }
 				case 5: { return StateEnum.TERMINATED; }
@@ -53,6 +53,18 @@ public class ApplicationController {
 			
 			rectangleInfo.inputSideBMessage();
 			rectangle.setSideB(input.inputDouble());
+			
+			return StateEnum.RECTANGLE_CALC;
+		
+		} catch(Exception e) {
+			return retryHandler.handle(e.getMessage(), StateEnum.RECTANGLE_PAGE);
+		}
+	}
+	
+	public StateEnum inputValueQuadrate(Rectangle rectangle, RectangleInfo rectangleInfo) {
+		try {
+			rectangleInfo.inputSideQuadrateMessage();
+			rectangle.setSideQuadrate(input.inputDouble());
 			
 			return StateEnum.RECTANGLE_CALC;
 		

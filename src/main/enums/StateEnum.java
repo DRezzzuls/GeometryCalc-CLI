@@ -15,7 +15,6 @@ public enum StateEnum {
 	CIRCLE_PAGE,
 	
 	RECTANGLE_CALC,
-	QUADRATE_CALC,
 	TRIANGLE_CALC,
 	CIRCLE_CALC,
 }

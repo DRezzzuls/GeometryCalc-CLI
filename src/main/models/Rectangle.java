@@ -44,16 +44,24 @@ public class Rectangle extends Shape {
 		this.bSide = bSide;
 	}
 	
+	// Присвоить сторонам квадрата значение 
+	public void setSideQuadrate(double side) {
+		validAboveZero(side);
+		this.aSide = side;
+		this.bSide = side;
+	}
+	
 	
 	// Получить сторону a
 	public double getSideA() {
 		return this.aSide;
 	}
+	
 	// Получить сторону b
 	public double getSideB() {
 		return this.bSide;
 	}
-	
+		
 	
 	// Расчет площади
 	@Override 
