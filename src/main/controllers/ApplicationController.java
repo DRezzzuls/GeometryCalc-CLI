@@ -36,7 +36,7 @@ public class ApplicationController {
 				case 3: { return StateEnum.TRIANGLE_PAGE; }
 				case 4: { return StateEnum.CIRCLE_PAGE; }
 				case 5: { return StateEnum.TERMINATED; }
-				default: { return StateEnum.RETRY_ERROR; }
+				default: { return retryHandler.handle("Пункт " + choice + " в меню отсутствует", StateEnum.MAIN_MENU_PAGE); }
 			}
 		
 		} catch(Exception e) {
@@ -75,7 +75,7 @@ public class ApplicationController {
 			return StateEnum.TRIANGLE_CALC;
 		
 		} catch(Exception e) {
-			return retryHandler.handle(e, StateEnum.RECTANGLE_PAGE);
+			return retryHandler.handle(e, StateEnum.TRIANGLE_PAGE);
 		}
 	}
 	
@@ -87,7 +87,7 @@ public class ApplicationController {
 			return StateEnum.CIRCLE_CALC;
 		
 		} catch(Exception e) {
-			return retryHandler.handle(e, StateEnum.RECTANGLE_PAGE);
+			return retryHandler.handle(e, StateEnum.CIRCLE_PAGE);
 		}
 	}
 }

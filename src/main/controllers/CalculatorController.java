@@ -40,7 +40,7 @@ public class CalculatorController {
 				case 5: { rectangleInfo.inscribeCircleInfo(rectangle.getSideA(), rectangle.inscribeCircle()); break; }
 				case 6: { return StateEnum.RECTANGLE_PAGE; }
 				case 7: { return StateEnum.MAIN_MENU_PAGE; }
-				default: { return StateEnum.RETRY_ERROR; }
+				default: { return retryHandler.handle("Пункт " + choice + " в меню отсутствует", StateEnum.RECTANGLE_CALC); }
 			}
 			
 			return StateEnum.RECTANGLE_CALC;
@@ -61,7 +61,7 @@ public class CalculatorController {
 				case 3: { triangleInfo.circumscribeCircleInfo(triangle.radiusCircumscribeCircle(), triangle.lengthCircumscribeCircle()); break; }
 				case 4: { return StateEnum.TRIANGLE_PAGE; }
 				case 5: { return StateEnum.MAIN_MENU_PAGE; }
-				default: { return StateEnum.RETRY_ERROR; }
+				default: { return retryHandler.handle("Пункт " + choice + " в меню отсутствует", StateEnum.TRIANGLE_CALC); }
 			}
 			
 			return StateEnum.TRIANGLE_CALC;
@@ -82,7 +82,7 @@ public class CalculatorController {
 				case 3: { circleInfo.diameterInfo(circle.getRadius(), circle.diamerer()); break; }
 				case 4: { return StateEnum.CIRCLE_PAGE; }
 				case 5: { return StateEnum.MAIN_MENU_PAGE; }
-				default: { return StateEnum.RETRY_ERROR; }
+				default: { return retryHandler.handle("Пункт " + choice + " в меню отсутствует", StateEnum.CIRCLE_CALC); }
 			}
 			
 			return StateEnum.CIRCLE_CALC;

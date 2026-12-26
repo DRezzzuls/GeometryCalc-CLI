@@ -24,4 +24,14 @@ public class RetryHandler {
 		appMenu.retryErrorTerminateMessage();
 		return StateEnum.TERMINATED;
 	}
+	
+	public StateEnum handle(String message, StateEnum stateFrom) {
+		if (retryAttempts.canRetry()) {
+			appMenu.errorMessage(message);
+			return stateFrom;
+		}
+		
+		appMenu.retryErrorTerminateMessage();
+		return StateEnum.TERMINATED;
+	}
 }
