@@ -3,6 +3,7 @@ package main.controllers;
 import main.utils.InputProvider;
 import main.policys.RetryAttempts;
 import main.enums.StateEnum;
+import main.handlers.RetryHandler;
 import main.models.*;
 import main.views.*;
 
@@ -14,15 +15,17 @@ import main.views.*;
 public class CalculatorController {
 	
 	private final InputProvider input;
-	private final RetryAttempts retryAttempts = new RetryAttempts();
-	private RectangleInfo rectangleInfo = new RectangleInfo();
-	private TriangleInfo triangleInfo = new TriangleInfo();
-	private CircleInfo circleInfo = new CircleInfo();	
-	private AppMenu appMenu = new AppMenu();
+	private final RetryHandler retryHandler;
+	private final AppMenu appMenu;
+	private final RectangleInfo rectangleInfo = new RectangleInfo();
+	private final TriangleInfo triangleInfo = new TriangleInfo();
+	private final CircleInfo circleInfo = new CircleInfo();	
 	
-	public CalculatorController(InputProvider input) {
+	
+	public CalculatorController(InputProvider input, AppMenu appMenu, RetryHandler retryHandler) {
 		this.input = input;
-		retryAttempts.setAttempts(5);
+		this.appMenu = appMenu;
+		this.retryHandler = retryHandler;
 	}
 	
 	public StateEnum calculateRectangle(Rectangle rectangle) {

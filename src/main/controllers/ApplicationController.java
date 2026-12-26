@@ -6,7 +6,7 @@ import main.views.AppMenu;
 import main.models.Circle;
 import main.models.Rectangle;
 import main.models.Triangle;
-import main.policys.RetryAttempts;
+import main.handlers.RetryHandler;
 
 
 /* Контроллер CLI-приложения
@@ -16,12 +16,13 @@ import main.policys.RetryAttempts;
 public class ApplicationController {
 
 	private final InputProvider input;
-	private final RetryAttempts retryAttempts = new RetryAttempts();
-	private AppMenu appMenu = new AppMenu();
+	private final AppMenu appMenu;
+	private final RetryHandler retryHandler;
 	
-	public ApplicationController(InputProvider input) {
+	public ApplicationController(InputProvider input, AppMenu appMenu, RetryHandler retryHandler) {
 		this.input = input;
-		retryAttempts.setAttempts(5);
+		this.appMenu = appMenu;
+		this.retryHandler = retryHandler;
 	}
 	
 	public StateEnum mainMenu() {
@@ -39,13 +40,7 @@ public class ApplicationController {
 			}
 		
 		} catch(Exception e) {
-			if (retryAttempts.canRetry()) {
-				appMenu.errorMessage(e);
-				return StateEnum.MAIN_MENU_PAGE;
-			}
-		
-			appMenu.retryErrorTerminateMessage();
-			return StateEnum.TERMINATED;
+			return retryHandler.handle(e, StateEnum.MAIN_MENU_PAGE);
 		}
 	}
 	
@@ -60,13 +55,7 @@ public class ApplicationController {
 			return StateEnum.RECTANGLE_CALC;
 		
 		} catch(Exception e) {
-			if (retryAttempts.canRetry()) {
-				appMenu.errorMessage(e);
-				return StateEnum.RECTANGLE_PAGE;
-			}
-			
-			appMenu.retryErrorTerminateMessage();
-			return StateEnum.TERMINATED;
+			return retryHandler.handle(e, StateEnum.RECTANGLE_PAGE);
 		}
 	}
 	
@@ -86,13 +75,7 @@ public class ApplicationController {
 			return StateEnum.TRIANGLE_CALC;
 		
 		} catch(Exception e) {
-			if (retryAttempts.canRetry()) {
-				appMenu.errorMessage(e);
-				return StateEnum.TRIANGLE_PAGE;
-			}
-		
-			appMenu.retryErrorTerminateMessage();
-			return StateEnum.TERMINATED;
+			return retryHandler.handle(e, StateEnum.RECTANGLE_PAGE);
 		}
 	}
 	
@@ -104,13 +87,7 @@ public class ApplicationController {
 			return StateEnum.CIRCLE_CALC;
 		
 		} catch(Exception e) {
-			if (retryAttempts.canRetry()) {
-				appMenu.errorMessage(e);
-				return StateEnum.CIRCLE_PAGE;
-			}
-		
-			appMenu.retryErrorTerminateMessage();
-			return StateEnum.TERMINATED;
+			return retryHandler.handle(e, StateEnum.RECTANGLE_PAGE);
 		}
 	}
 }

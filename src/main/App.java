@@ -4,10 +4,13 @@ package main;
 import main.controllers.ApplicationController;
 import main.controllers.CalculatorController;
 import main.enums.*;
+import main.handlers.RetryHandler;
 import main.models.Rectangle;
 import main.models.Circle;
 import main.models.Triangle;
+import main.policys.RetryAttempts;
 import main.utils.InputProvider;
+import main.views.AppMenu;
 
 /* Точка входа в приложение.
  * 1) Создает экземпляр класса InputProvider (обертка вокруг объекта потока Scanner).
@@ -21,8 +24,12 @@ import main.utils.InputProvider;
 public class App {
 	
 	private static InputProvider input = new InputProvider();
-	private static ApplicationController applicationController = new ApplicationController(input);
-	private static CalculatorController calculatorController = new CalculatorController(input);
+	private static AppMenu appMenu = new AppMenu();
+	private static RetryAttempts retryAttempts = new RetryAttempts();
+	private static RetryHandler retryHandler = new RetryHandler(retryAttempts, appMenu);
+	
+	private static ApplicationController applicationController = new ApplicationController(input, appMenu, retryHandler);
+	private static CalculatorController calculatorController = new CalculatorController(input, appMenu, retryHandler);
 	
 	static Rectangle rectangle = new Rectangle();
 	static Triangle triangle = new Triangle();
@@ -31,6 +38,8 @@ public class App {
 	public static StateEnum currentState;
 	
 	public static void main(String[] args) {
+		retryAttempts.setAttempts(5);
+		
 		currentState = StateEnum.RUN;
 		
 		while (currentState != StateEnum.TERMINATED) {
