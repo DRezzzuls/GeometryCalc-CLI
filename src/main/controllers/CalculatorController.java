@@ -2,7 +2,7 @@ package main.controllers;
 
 import main.utils.InputProvider;
 import main.enums.StateEnum;
-import main.handlers.RetryHandler;
+import main.handlers.RetryManager;
 import main.models.*;
 import main.views.*;
 
@@ -14,11 +14,11 @@ import main.views.*;
 public class CalculatorController {
 	
 	private final InputProvider input;
-	private final RetryHandler retryHandler;	
+	private final RetryManager retryManager;	
 	
-	public CalculatorController(InputProvider input, RetryHandler retryHandler) {
+	public CalculatorController(InputProvider input, RetryManager retryManager) {
 		this.input = input;
-		this.retryHandler = retryHandler;
+		this.retryManager = retryManager;
 	}
 	
 	public StateEnum calculateRectangle(Rectangle rectangle, RectangleInfo rectangleInfo) {
@@ -34,14 +34,15 @@ public class CalculatorController {
 				case 5: { rectangleInfo.inscribeCircleInfo(rectangle.getSideA(), rectangle.inscribeCircle()); break; }
 				case 6: { return StateEnum.RECTANGLE_PAGE; }
 				case 7: { return StateEnum.MAIN_MENU_PAGE; }
-				default: { return retryHandler.handle("Пункт " + choice + " в меню отсутствует", StateEnum.RECTANGLE_CALC); }
+				default: { return retryManager.handle("Пункт " + choice + " в меню отсутствует", StateEnum.RECTANGLE_CALC); }
 			}
 			
+			retryManager.reset();
 			input.hasInputAccept();
 			return StateEnum.RECTANGLE_CALC;
 			
 		} catch(Exception e) {
-			return retryHandler.handle(e.getMessage(), StateEnum.RECTANGLE_CALC);
+			return retryManager.handle(e.getMessage(), StateEnum.RECTANGLE_CALC);
 		}
 	}
 	
@@ -56,14 +57,15 @@ public class CalculatorController {
 				case 3: { triangleInfo.circumscribeCircleInfo(triangle.radiusCircumscribeCircle(), triangle.lengthCircumscribeCircle()); break; }
 				case 4: { return StateEnum.TRIANGLE_PAGE; }
 				case 5: { return StateEnum.MAIN_MENU_PAGE; }
-				default: { return retryHandler.handle("Пункт " + choice + " в меню отсутствует", StateEnum.TRIANGLE_CALC); }
+				default: { return retryManager.handle("Пункт " + choice + " в меню отсутствует", StateEnum.TRIANGLE_CALC); }
 			}
 			
+			retryManager.reset();
 			input.hasInputAccept();
 			return StateEnum.TRIANGLE_CALC;
 			
 		} catch(Exception e) {
-			return retryHandler.handle(e.getMessage(), StateEnum.TRIANGLE_CALC);
+			return retryManager.handle(e.getMessage(), StateEnum.TRIANGLE_CALC);
 		}
 	}
 	
@@ -78,14 +80,15 @@ public class CalculatorController {
 				case 3: { circleInfo.diameterInfo(circle.getRadius(), circle.diamerer()); break; }
 				case 4: { return StateEnum.CIRCLE_PAGE; }
 				case 5: { return StateEnum.MAIN_MENU_PAGE; }
-				default: { return retryHandler.handle("Пункт " + choice + " в меню отсутствует", StateEnum.CIRCLE_CALC); }
+				default: { return retryManager.handle("Пункт " + choice + " в меню отсутствует", StateEnum.CIRCLE_CALC); }
 			}
 			
+			retryManager.reset();
 			input.hasInputAccept();
 			return StateEnum.CIRCLE_CALC;
 			
 		} catch(Exception e) {
-			return retryHandler.handle(e.getMessage(), StateEnum.CIRCLE_CALC);
+			return retryManager.handle(e.getMessage(), StateEnum.CIRCLE_CALC);
 		}
 	}
 }

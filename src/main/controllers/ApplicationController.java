@@ -10,7 +10,7 @@ import main.views.TriangleInfo;
 import main.models.Circle;
 import main.models.Rectangle;
 import main.models.Triangle;
-import main.handlers.RetryHandler;
+import main.handlers.RetryManager;
 
 
 /* Контроллер CLI-приложения
@@ -20,11 +20,11 @@ import main.handlers.RetryHandler;
 public class ApplicationController {
 
 	private final InputProvider input;
-	private final RetryHandler retryHandler;
+	private final RetryManager retryManager;
 	
-	public ApplicationController(InputProvider input, RetryHandler retryHandler) {
+	public ApplicationController(InputProvider input, RetryManager retryManager) {
 		this.input = input;
-		this.retryHandler = retryHandler;
+		this.retryManager = retryManager;
 	}
 	
 	public StateEnum mainMenu(AppMenu appMenu) {
@@ -38,11 +38,11 @@ public class ApplicationController {
 				case 3: { return StateEnum.TRIANGLE_PAGE; }
 				case 4: { return StateEnum.CIRCLE_PAGE; }
 				case 5: { return StateEnum.TERMINATED; }
-				default: { return retryHandler.handle("Пункт " + choice + " в меню отсутствует.", StateEnum.MAIN_MENU_PAGE); }
+				default: { return retryManager.handle("Пункт " + choice + " в меню отсутствует.", StateEnum.MAIN_MENU_PAGE); }
 			}
 		
 		} catch(Exception e) {
-			return retryHandler.handle(e.getMessage(), StateEnum.MAIN_MENU_PAGE);
+			return retryManager.handle(e.getMessage(), StateEnum.MAIN_MENU_PAGE);
 		}
 	}
 	
@@ -54,10 +54,11 @@ public class ApplicationController {
 			rectangleInfo.inputSideBMessage();
 			rectangle.setSideB(input.inputDouble());
 			
+			retryManager.reset();
 			return StateEnum.RECTANGLE_CALC;
 		
 		} catch(Exception e) {
-			return retryHandler.handle(e.getMessage(), StateEnum.RECTANGLE_PAGE);
+			return retryManager.handle(e.getMessage(), StateEnum.RECTANGLE_PAGE);
 		}
 	}
 	
@@ -66,10 +67,11 @@ public class ApplicationController {
 			rectangleInfo.inputSideQuadrateMessage();
 			rectangle.setSideQuadrate(input.inputDouble());
 			
+			retryManager.reset();
 			return StateEnum.RECTANGLE_CALC;
 		
 		} catch(Exception e) {
-			return retryHandler.handle(e.getMessage(), StateEnum.QUADRATE_PAGE);
+			return retryManager.handle(e.getMessage(), StateEnum.QUADRATE_PAGE);
 		}
 	}
 	
@@ -86,10 +88,11 @@ public class ApplicationController {
 			
 			triangle.validTriangle();
 			
+			retryManager.reset();
 			return StateEnum.TRIANGLE_CALC;
 		
 		} catch(Exception e) {
-			return retryHandler.handle(e.getMessage(), StateEnum.TRIANGLE_PAGE);
+			return retryManager.handle(e.getMessage(), StateEnum.TRIANGLE_PAGE);
 		}
 	}
 	
@@ -98,10 +101,11 @@ public class ApplicationController {
 			circleInfo.inputRadiusMessage();
 			circle.setRadius(input.inputDouble());
 			
+			retryManager.reset();
 			return StateEnum.CIRCLE_CALC;
 		
 		} catch(Exception e) {
-			return retryHandler.handle(e.getMessage(), StateEnum.CIRCLE_PAGE);
+			return retryManager.handle(e.getMessage(), StateEnum.CIRCLE_PAGE);
 		}
 	}
 }

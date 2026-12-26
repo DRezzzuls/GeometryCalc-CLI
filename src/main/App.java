@@ -3,12 +3,11 @@ package main;
 
 import main.controllers.ApplicationController;
 import main.controllers.CalculatorController;
-import main.enums.*;
-import main.handlers.RetryHandler;
+import main.enums.StateEnum;
+import main.handlers.RetryManager;
 import main.models.Rectangle;
 import main.models.Circle;
 import main.models.Triangle;
-import main.policys.RetryAttempts;
 import main.utils.InputProvider;
 import main.views.AppMenu;
 import main.views.CircleInfo;
@@ -28,8 +27,7 @@ import main.views.TriangleInfo;
 public class App {
 	
 	private final InputProvider input;
-	private final RetryAttempts retryAttempts;
-	private final RetryHandler retryHandler;
+	private final RetryManager retryManager;
 	
 	private final Rectangle rectangle = new Rectangle();
 	private final Triangle triangle = new Triangle();
@@ -48,11 +46,10 @@ public class App {
 	public App() {
 		this.input = new InputProvider();
 		this.appMenu = new AppMenu();
-		this.retryAttempts = new RetryAttempts(5);
-		this.retryHandler = new RetryHandler(retryAttempts);
+		this.retryManager = new RetryManager(5);
 		
-		this.applicationController = new ApplicationController(input, retryHandler);
-		this.calculatorController = new CalculatorController(input, retryHandler);	
+		this.applicationController = new ApplicationController(input, retryManager);
+		this.calculatorController = new CalculatorController(input, retryManager);	
 	}
 	
 	public void run() {	
@@ -66,7 +63,7 @@ public class App {
 				case StateEnum.RECTANGLE_CALC: { currentState = calculatorController.calculateRectangle(rectangle, rectangleInfo); break; }
 				case StateEnum.TRIANGLE_CALC: { currentState = calculatorController.calculateTriangle(triangle, triangleInfo); break; }
 				case StateEnum.CIRCLE_CALC: { currentState = calculatorController.calculateCircle(circle, circleInfo); break; }
-				default: { currentState = retryHandler.handle("Неопознанное состояние: " + currentState, StateEnum.MAIN_MENU_PAGE); }
+				default: { currentState = retryManager.handle("Неопознанное состояние: " + currentState, StateEnum.MAIN_MENU_PAGE); }
 			}
 		}
 	
