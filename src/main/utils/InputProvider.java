@@ -37,6 +37,7 @@ public class InputProvider implements Inputable {
 	@Override
 	public boolean hasInputAccept() {
 		try {
+			System.out.print("\nНажмите 'Enter' для продолжения...");
 			scanner.nextLine();
 			return scanner.nextLine().isEmpty();
 			
