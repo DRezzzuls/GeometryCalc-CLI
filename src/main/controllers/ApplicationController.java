@@ -19,16 +19,14 @@ import main.handlers.RetryHandler;
 public class ApplicationController {
 
 	private final InputProvider input;
-	private final AppMenu appMenu;
 	private final RetryHandler retryHandler;
 	
-	public ApplicationController(InputProvider input, AppMenu appMenu, RetryHandler retryHandler) {
+	public ApplicationController(InputProvider input, RetryHandler retryHandler) {
 		this.input = input;
-		this.appMenu = appMenu;
 		this.retryHandler = retryHandler;
 	}
 	
-	public StateEnum mainMenu() {
+	public StateEnum mainMenu(AppMenu appMenu) {
 		try {
 			appMenu.mainMenu();
 			
