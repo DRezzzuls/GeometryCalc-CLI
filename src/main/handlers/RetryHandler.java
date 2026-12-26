@@ -15,16 +15,6 @@ public class RetryHandler {
 		this.appMenu = appMenu;
 	}
 	
-	public StateEnum handle(Exception e, StateEnum stateFrom) {
-		if (retryAttempts.canRetry()) {
-			appMenu.errorMessage(e);
-			return stateFrom;
-		}
-		
-		appMenu.retryErrorTerminateMessage();
-		return StateEnum.TERMINATED;
-	}
-	
 	public StateEnum handle(String message, StateEnum stateFrom) {
 		if (retryAttempts.canRetry()) {
 			appMenu.errorMessage(message);

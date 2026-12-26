@@ -46,7 +46,7 @@ public class CalculatorController {
 			return StateEnum.RECTANGLE_CALC;
 			
 		} catch(Exception e) {
-			return retryHandler.handle(e, StateEnum.RECTANGLE_CALC);
+			return retryHandler.handle(e.getMessage(), StateEnum.RECTANGLE_CALC);
 		}
 	}
 	
@@ -67,7 +67,7 @@ public class CalculatorController {
 			return StateEnum.TRIANGLE_CALC;
 			
 		} catch(Exception e) {
-			return retryHandler.handle(e, StateEnum.TRIANGLE_CALC);
+			return retryHandler.handle(e.getMessage(), StateEnum.TRIANGLE_CALC);
 		}
 	}
 	
@@ -88,7 +88,7 @@ public class CalculatorController {
 			return StateEnum.CIRCLE_CALC;
 			
 		} catch(Exception e) {
-			return retryHandler.handle(e, StateEnum.CIRCLE_CALC);
+			return retryHandler.handle(e.getMessage(), StateEnum.CIRCLE_CALC);
 		}
 	}
 }
