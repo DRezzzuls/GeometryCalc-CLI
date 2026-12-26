@@ -14,41 +14,37 @@ public class InputProvider implements Inputable {
 	
 	@Override
 	public int inputInt() {
-		while (true) {
-			try {
-				return scanner.nextInt();
-				
-			} catch (Exception e) {
-				scanner.nextLine();
-				throw new IllegalArgumentException("Ошибочный ввод!\nТребуется положительное, натуральное число!");
-			}
+
+		try {
+			return scanner.nextInt();
+			
+		} catch (Exception e) {
+			scanner.nextLine();
+			throw new IllegalArgumentException("Ошибочный ввод!\nТребуется положительное, натуральное число!");
 		}
 	}
+
 	
 	@Override
 	public double inputDouble(){
-		while (true) {
-			try {
-				return scanner.nextDouble();					
-			
-			} catch (Exception e) {
-				scanner.nextLine();
-				throw new IllegalArgumentException("Ошибочный ввод!\nТребуется вещественное число!");
-			}
+		try {
+			return scanner.nextDouble();					
+		
+		} catch (Exception e) {
+			scanner.nextLine();
+			throw new IllegalArgumentException("Ошибочный ввод!\nТребуется вещественное число!");
 		}
 	}
 	
 	@Override
 	public boolean hasInputAccept() {
-		while (true) {
-			try {
-				scanner.nextLine();
-				return scanner.nextLine().isEmpty();
-				
-			} catch (Exception e) {
-				scanner.nextLine();
-				throw new IllegalArgumentException("Ошибочный ввод!");
-			}
+		try {
+			scanner.nextLine();
+			return scanner.nextLine().isEmpty();
+			
+		} catch (Exception e) {
+			scanner.nextLine();
+			throw new IllegalArgumentException("Ошибочный ввод!");
 		}
 	}
 	
