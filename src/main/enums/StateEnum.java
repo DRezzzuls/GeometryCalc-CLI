@@ -4,7 +4,6 @@ package main.enums;
 /* Перечисление валидных состояний приложения */
 
 public enum StateEnum {
-	RUN,
 	INTERRUPT,
 	TERMINATED,
 	RETRY_ERROR,

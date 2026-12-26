@@ -15,6 +15,7 @@ import main.views.CircleInfo;
 import main.views.RectangleInfo;
 import main.views.TriangleInfo;
 
+
 /* Точка входа в приложение.
  * 1) Создает экземпляр класса InputProvider (обертка вокруг объекта потока Scanner).
  * 2) Инициализирует объект с перечислениями состояний.
