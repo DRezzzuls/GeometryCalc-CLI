@@ -3,7 +3,6 @@ package main;
 
 import main.controllers.ApplicationController;
 import main.controllers.CalculatorController;
-import main.dispatchers.RectangleDispatcher;
 import main.enums.StateEnum;
 import main.handlers.RetryManager;
 import main.models.Rectangle;
@@ -42,8 +41,6 @@ public class App {
 	private final ApplicationController applicationController;
 	private final CalculatorController calculatorController;
 	
-	private final RectangleDispatcher rectangleDispatcher = new RectangleDispatcher(rectangle, rectangleInfo);
-	
 	private StateEnum currentState = StateEnum.MAIN_MENU_PAGE;
 	
 	public App() {
@@ -52,7 +49,7 @@ public class App {
 		this.retryManager = new RetryManager(5);
 		
 		this.applicationController = new ApplicationController(input, retryManager);
-		this.calculatorController = new CalculatorController(input, rectangleDispatcher, retryManager);	
+		this.calculatorController = new CalculatorController(input, retryManager);	
 	}
 	
 	public void run() {	
@@ -60,7 +57,6 @@ public class App {
 			switch (currentState) {
 				case StateEnum.MAIN_MENU_PAGE: { currentState = applicationController.mainMenu(appMenu); break; }
 				case StateEnum.RECTANGLE_PAGE: { currentState = applicationController.inputValueRectangle(rectangle, rectangleInfo); break; }
-				case StateEnum.QUADRATE_PAGE: { currentState = applicationController.inputValueQuadrate(rectangle, rectangleInfo); break; }
 				case StateEnum.TRIANGLE_PAGE: { currentState = applicationController.inputValueTriangle(triangle, triangleInfo); break; }
 				case StateEnum.CIRCLE_PAGE: { currentState = applicationController.inputValueCircle(circle, circleInfo); break; }
 				case StateEnum.RECTANGLE_CALC: { currentState = calculatorController.calculateRectangle(rectangle, rectangleInfo); break; }

@@ -34,10 +34,9 @@ public class ApplicationController {
 			int choice = input.inputInt();
 			switch (choice) {
 				case 1: { return StateEnum.RECTANGLE_PAGE; }
-				case 2: { return StateEnum.QUADRATE_PAGE; }
-				case 3: { return StateEnum.TRIANGLE_PAGE; }
-				case 4: { return StateEnum.CIRCLE_PAGE; }
-				case 5: { return StateEnum.TERMINATED; }
+				case 2: { return StateEnum.TRIANGLE_PAGE; }
+				case 3: { return StateEnum.CIRCLE_PAGE; }
+				case 4: { return StateEnum.TERMINATED; }
 				default: { return retryManager.handle("Пункт " + choice + " в меню отсутствует.", StateEnum.MAIN_MENU_PAGE); }
 			}
 		
@@ -49,10 +48,12 @@ public class ApplicationController {
 	public StateEnum inputValueRectangle(Rectangle rectangle, RectangleInfo rectangleInfo) {
 		try {
 			rectangleInfo.inputSideAMessage();
-			rectangle.setSideA(input.inputDouble());
+			double aSide = input.inputDouble();
 			
 			rectangleInfo.inputSideBMessage();
-			rectangle.setSideB(input.inputDouble());
+			double bSide = input.inputDouble();
+			
+			rectangle.setSides(aSide, bSide);
 			
 			retryManager.reset();
 			return StateEnum.RECTANGLE_CALC;
@@ -62,31 +63,18 @@ public class ApplicationController {
 		}
 	}
 	
-	public StateEnum inputValueQuadrate(Rectangle rectangle, RectangleInfo rectangleInfo) {
-		try {
-			rectangleInfo.inputSideQuadrateMessage();
-			rectangle.setSideQuadrate(input.inputDouble());
-			
-			retryManager.reset();
-			return StateEnum.RECTANGLE_CALC;
-		
-		} catch(Exception e) {
-			return retryManager.handle(e.getMessage(), StateEnum.QUADRATE_PAGE);
-		}
-	}
-	
 	public StateEnum inputValueTriangle(Triangle triangle, TriangleInfo triangleInfo) {
 		try {
 			triangleInfo.inputSideAMessage();
-			triangle.setSideA(input.inputDouble());
+			double aSide = input.inputDouble();
 			
 			triangleInfo.inputSideBMessage();
-			triangle.setSideB(input.inputDouble());
+			double bSide = input.inputDouble();
 			
 			triangleInfo.inputSideCMessage();
-			triangle.setSideC(input.inputDouble());
+			double cSide = input.inputDouble();
 			
-			triangle.validTriangle();
+			triangle.setSides(aSide, bSide, cSide);
 			
 			retryManager.reset();
 			return StateEnum.TRIANGLE_CALC;
@@ -99,7 +87,9 @@ public class ApplicationController {
 	public StateEnum inputValueCircle(Circle circle, CircleInfo circleInfo) {
 		try {
 			circleInfo.inputRadiusMessage();
-			circle.setRadius(input.inputDouble());
+			double radius = input.inputDouble();
+			
+			circle.setRadius(radius);
 			
 			retryManager.reset();
 			return StateEnum.CIRCLE_CALC;
