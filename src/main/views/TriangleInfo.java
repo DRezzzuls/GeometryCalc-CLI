@@ -7,6 +7,21 @@ package main.views;
 
 public class TriangleInfo {
 	
+	// Вывод меню доступных расчетов по треугольнику
+	public void triangleMenu() {
+		System.out.print(
+			"\n" +
+			"Выберите действие:\n" +
+			"1) Периметр\n" +
+			"2) Площадь\n" +
+			"3) Длина описанной окружности\n" +
+			"4) Ввести новые параметры\n" +
+			"5) Выход\n" +
+			"\n" +
+			"Ваш выбор: "
+		);
+	}
+	
 	// Форматированный вывод параметров фигуры
 	public void info(double aSide, double bSide, double cSide) {
 		System.out.printf(
