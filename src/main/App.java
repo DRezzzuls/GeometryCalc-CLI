@@ -26,31 +26,35 @@ import main.views.TriangleInfo;
 
 public class App {
 	
-	private static InputProvider input = new InputProvider();
-	private static RetryAttempts retryAttempts = new RetryAttempts();
-	private static RetryHandler retryHandler = new RetryHandler(retryAttempts);
+	private final InputProvider input;
+	private final RetryAttempts retryAttempts;
+	private final RetryHandler retryHandler;
 	
-	private static Rectangle rectangle = new Rectangle();
-	private static Triangle triangle = new Triangle();
-	private static Circle circle = new Circle();
+	private final Rectangle rectangle = new Rectangle();
+	private final Triangle triangle = new Triangle();
+	private final Circle circle = new Circle();
 
-	private static AppMenu appMenu = new AppMenu();
-	private static RectangleInfo rectangleInfo = new RectangleInfo();
-	private static TriangleInfo triangleInfo = new TriangleInfo();
-	private static CircleInfo circleInfo = new CircleInfo();	
+	private final AppMenu appMenu;
+	private final RectangleInfo rectangleInfo = new RectangleInfo();
+	private final TriangleInfo triangleInfo = new TriangleInfo();
+	private final CircleInfo circleInfo = new CircleInfo();	
 	
-	private static ApplicationController applicationController = new ApplicationController(input, retryHandler);
-	private static CalculatorController calculatorController = new CalculatorController(input, retryHandler);
+	private final ApplicationController applicationController;
+	private final CalculatorController calculatorController;
 	
-	public static StateEnum currentState;
+	public StateEnum currentState = StateEnum.MAIN_MENU_PAGE;
 	
 	public App() {
+		this.input = new InputProvider();
+		this.appMenu = new AppMenu();
+		this.retryAttempts = new RetryAttempts(5);
+		this.retryHandler = new RetryHandler(retryAttempts);
 		
+		this.applicationController = new ApplicationController(input, retryHandler);
+		this.calculatorController = new CalculatorController(input, retryHandler);	
 	}
 	
-	public static void main(String[] args) {
-		currentState = StateEnum.MAIN_MENU_PAGE;
-		
+	public void run() {	
 		while (currentState != StateEnum.TERMINATED) {
 			switch (currentState) {
 				case StateEnum.MAIN_MENU_PAGE: { currentState = applicationController.mainMenu(appMenu); break; }
@@ -64,7 +68,10 @@ public class App {
 			}
 		}
 	
-		currentState = StateEnum.TERMINATED;
 		input.terminate();	
+	}
+	
+	public static void main(String[] args) {
+		new App().run();
 	}
 }
