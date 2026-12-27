@@ -13,8 +13,14 @@ import main.models.Triangle;
 import main.handlers.RetryManager;
 
 
-/* Контроллер CLI-приложения
- * 
+/* Класс ApplicationController контроллер, задающий вычисления для геометрических фигур.
+ * 1) Принимает объект потока записи, и объект менеджера ошибочного ввода.
+ * 2) Метод mainMenu реализует переход по отдельным меню геометрических фигур, переключая состояние приложения.
+ * 3) Остальные методы принимают свою модель геометрической фигуры и её представление:
+ * 		3.1 Организуют ввод и присваивание величин геометрических фигур.
+ * 		3.2 Обрабатывают ошибочный ввод по заданным, в RetryManager, правилам.
+ * 		3.3 Сбрасывают счетчик ошибок после некорректного ввода.
+ * 		3.4 Возвращает определенное состояние в ходе выполнения.
  */
 
 public class ApplicationController {
@@ -27,9 +33,10 @@ public class ApplicationController {
 		this.retryManager = retryManager;
 	}
 	
+	// Главное меню 
 	public StateEnum mainMenu(AppMenu appMenu) {
 		try {
-			appMenu.mainMenu();
+			appMenu.menu();
 			
 			int choice = input.inputInt();
 			switch (choice) {
@@ -45,6 +52,7 @@ public class ApplicationController {
 		}
 	}
 	
+	// Ввод величин прямоугольника
 	public StateEnum inputValueRectangle(Rectangle rectangle, RectangleInfo rectangleInfo) {
 		try {
 			rectangleInfo.inputSideAMessage();
@@ -63,6 +71,7 @@ public class ApplicationController {
 		}
 	}
 	
+	// Ввод величин треугольника
 	public StateEnum inputValueTriangle(Triangle triangle, TriangleInfo triangleInfo) {
 		try {
 			triangleInfo.inputSideAMessage();
@@ -84,6 +93,7 @@ public class ApplicationController {
 		}
 	}
 	
+	// Ввод радиуса окружности
 	public StateEnum inputValueCircle(Circle circle, CircleInfo circleInfo) {
 		try {
 			circleInfo.inputRadiusMessage();

@@ -16,31 +16,37 @@ import main.views.TriangleInfo;
 
 
 /* Точка входа в приложение.
- * 1) Создает экземпляр класса InputProvider (обертка вокруг объекта потока Scanner).
- * 2) Инициализирует объект с перечислениями состояний.
+ * 1) Реализует root-композицию классов приложения.
+ * 3) Задает начальное количество неудачных попыток ввода подряд.
  * 3) Задает начальное состояние приложения.
- * 4) Создает сущность калькулятора геометрических фигур.
- * 5) Запускает цикл выполнения приложения.
+ * 4) Запускает цикл выполнения приложения (машину состояний).
  * Управление состояниями происходит в цикле пока состояние не TERMINATED.
  */
 
 public class App {
 	
+	// Объект потока (создается в конструкторе)
 	private final InputProvider input;
+	
+	// Менеджер некорректного ввода (создается в конструкторе)
 	private final RetryManager retryManager;
 	
+	// Модели
 	private final Rectangle rectangle = new Rectangle();
 	private final Triangle triangle = new Triangle();
 	private final Circle circle = new Circle();
-
+	
+	// Представления
 	private final AppMenu appMenu;
 	private final RectangleInfo rectangleInfo = new RectangleInfo();
 	private final TriangleInfo triangleInfo = new TriangleInfo();
 	private final CircleInfo circleInfo = new CircleInfo();	
 	
+	// Контроллеры (создается в конструкторе)
 	private final ApplicationController applicationController;
 	private final CalculatorController calculatorController;
 	
+	// Начальное состояние
 	private StateEnum currentState = StateEnum.MAIN_MENU_PAGE;
 	
 	public App() {
@@ -52,6 +58,7 @@ public class App {
 		this.calculatorController = new CalculatorController(input, retryManager);	
 	}
 	
+	// Запуск машины состояний
 	public void run() {	
 		while (currentState != StateEnum.TERMINATED) {
 			switch (currentState) {
@@ -69,6 +76,7 @@ public class App {
 		input.terminate();	
 	}
 	
+	// Точка входа
 	public static void main(String[] args) {
 		new App().run();
 	}

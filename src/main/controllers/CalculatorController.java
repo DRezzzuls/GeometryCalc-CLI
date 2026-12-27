@@ -7,8 +7,14 @@ import main.models.*;
 import main.views.*;
 
 
-/* Контроллер вычислений
- * 
+/* Класс CalculatorController контроллер вычислений для геометрических фигур.
+ * 1) Принимает объект потока записи, и объект менеджера ошибочного ввода.
+ * 2) Каждый метод принимает модель геометрической фигуры и её представление.
+ * 		2.1 Конструкция switch-case-default является диспетчером, выводящим в консоль форматированный результат, в зависимости от выбора пользователя.
+ * 		2.2 Обрабатывает ошибочный ввод по заданным, в RetryManager, правилам.
+ * 		2.3 Сбрасывает счетчик ошибок после некорректного ввода.
+ * 		2.4 Прерывает главный цикл до нажатия "Enter".
+ * 		2.7 Возвращает определенное состояние в ходе выполнения.
  */
 
 public class CalculatorController {
@@ -21,9 +27,10 @@ public class CalculatorController {
 		this.retryManager = retryManager;
 	}
 	
+	// Метод вывода расчетов прямоугольника
 	public StateEnum calculateRectangle(Rectangle rectangle, RectangleInfo rectangleInfo) {
 		try {
-			rectangleInfo.rectangleMenu();
+			rectangleInfo.menu();
 			
 			int choice = input.inputInt();
 			switch (choice) {
@@ -46,9 +53,10 @@ public class CalculatorController {
 		}
 	}
 	
+	// Метод вывода расчетов треугольника
 	public StateEnum calculateTriangle(Triangle triangle, TriangleInfo triangleInfo) {
 		try {
-			triangleInfo.triangleMenu();
+			triangleInfo.menu();
 			
 			int choice = input.inputInt();
 			switch (choice) {
@@ -69,9 +77,10 @@ public class CalculatorController {
 		}
 	}
 	
+	// Метод вывода расчетов окружности
 	public StateEnum calculateCircle(Circle circle, CircleInfo circleInfo) {
 		try {
-			circleInfo.circleMenu();
+			circleInfo.menu();
 			
 			int choice = input.inputInt();
 			switch (choice) {

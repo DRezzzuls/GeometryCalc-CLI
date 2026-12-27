@@ -8,7 +8,7 @@ package main.views;
 public class CircleInfo {
 	
 	// Вывод меню доступных расчетов по окружности
-	public void circleMenu() {
+	public void menu() {
 		System.out.print(
 			"\n" +
 			"Выберите действие:\n" +
@@ -21,7 +21,7 @@ public class CircleInfo {
 			"Ваш выбор: "
 		);
 	}
-	
+	// Приглашение ввода
 	public void inputRadiusMessage() {
 		System.out.print("Введите радиус окружности: ");
 	}

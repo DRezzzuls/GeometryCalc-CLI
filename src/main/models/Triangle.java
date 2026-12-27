@@ -4,8 +4,7 @@ package main.models;
 /* Класс Triangle родительский абстрактный класс Shape.
  * 1) Использует методы родительского класса для расчетов.
  * 2) Проверяет возможность существования геометрической фигуры с введенными параметрами.
- * 3) Предоставляет методы форматированного вывода расчетов.
- * с указанием формул, параметров, участвующих в расчетах, результат расчетов.
+ * 3) Предоставляет методы расчета свойств треугольника.
  */
 
 public class Triangle extends Shape {
@@ -60,6 +59,7 @@ public class Triangle extends Shape {
 		this.cSide = cSide;
 	}
 	
+	// Присвоить сторонам значения 
 	public void setSides(double aSide, double bSide, double cSide) {
 		validAboveZero(aSide, bSide, cSide);
 		validTriangle(aSide, bSide, cSide);

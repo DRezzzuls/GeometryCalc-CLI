@@ -8,7 +8,7 @@ package main.views;
 public class TriangleInfo {
 	
 	// Вывод меню доступных расчетов по треугольнику
-	public void triangleMenu() {
+	public void menu() {
 		System.out.print(
 			"\n" +
 			"Выберите действие:\n" +
@@ -22,14 +22,17 @@ public class TriangleInfo {
 		);
 	}
 	
+	// Приглашение ввода A
 	public void inputSideAMessage() {
 		System.out.print("Введите длину стороны прямоугольника a: ");
 	}
 	
+	// Приглашение ввода B
 	public void inputSideBMessage() {
 		System.out.print("Введите длину стороны прямоугольника b: ");
 	}
 	
+	// Приглашение ввода C
 	public void inputSideCMessage() {
 		System.out.print("Введите длину стороны прямоугольника c: ");
 	}

@@ -1,13 +1,13 @@
 package main.views;
 
 
-/*
- * Класс AppMenu реализует CLI-интерфейс приложения. 
+/* Класс AppMenu реализует CLI-интерфейс приложения. 
  */
 
 public class AppMenu {
 	
-	public void mainMenu() {
+	// Главное меню приложения
+	public void menu() {
 		System.out.print(
 			"\n" +
 			"========================================\n" + 

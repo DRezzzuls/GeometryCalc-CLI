@@ -8,7 +8,7 @@ package main.views;
 public class RectangleInfo {
 	
 	// Вывод меню доступных расчетов по прямоугольнику (квадрату)
-	public void rectangleMenu() {
+	public void menu() {
 		System.out.print(
 			"\n" +
 			"Выберите действие:\n" +
@@ -24,14 +24,17 @@ public class RectangleInfo {
 		);
 	}
 	
+	// Приглашение ввода A
 	public void inputSideAMessage() {
 		System.out.print("Введите длину стороны прямоугольника a: ");
 	}
 	
+	// Приглашение ввода B
 	public void inputSideBMessage() {
 		System.out.print("Введите длину стороны прямоугольника b: ");
 	}
 	
+	// Приглашение ввода стороны квадрата
 	public void inputSideQuadrateMessage() {
 		System.out.print("Введите длину стороны квадрата: ");
 	}
