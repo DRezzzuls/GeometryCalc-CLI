@@ -22,6 +22,7 @@ public class CircleInfo implements View {
 			"Ваш выбор: "
 		);
 	}
+	
 	// Приглашение ввода
 	public void inputRadiusMessage() {
 		System.out.print("Введите радиус окружности: ");
