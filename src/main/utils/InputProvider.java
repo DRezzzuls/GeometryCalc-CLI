@@ -8,11 +8,10 @@ import java.util.Scanner;
  * 2) Реализует контракты из интрерфейса Inputable, используя методы объекта Scanner
  */
 
-public class InputProvider implements Inputable {
+public class InputProvider {
 		
 	private final Scanner scanner = new Scanner(System.in);
 	
-	@Override
 	public int inputInt() {
 		try {
 			return scanner.nextInt();
@@ -23,7 +22,6 @@ public class InputProvider implements Inputable {
 		}
 	}
 	
-	@Override
 	public double inputDouble(){
 		try {
 			return scanner.nextDouble();					
@@ -34,7 +32,6 @@ public class InputProvider implements Inputable {
 		}
 	}
 	
-	@Override
 	public boolean hasInputAccept() {
 		try {
 			System.out.print("\nНажмите 'Enter' для продолжения...");
@@ -47,7 +44,6 @@ public class InputProvider implements Inputable {
 		}
 	}
 	
-	@Override
 	public void terminate() {
 		scanner.close();
 	}
