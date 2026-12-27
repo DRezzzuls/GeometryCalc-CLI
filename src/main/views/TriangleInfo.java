@@ -5,9 +5,10 @@ package main.views;
  * по расчитанным параметрам треугольника.
  */
 
-public class TriangleInfo {
+public class TriangleInfo implements View {
 	
 	// Вывод меню доступных расчетов по треугольнику
+	@Override
 	public void menu() {
 		System.out.print(
 			"\n" +

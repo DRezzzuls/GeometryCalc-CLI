@@ -5,9 +5,10 @@ package main.views;
  * по расчитанным параметрам прямоугольника.
  */
 
-public class RectangleInfo {
+public class RectangleInfo implements View {
 	
 	// Вывод меню доступных расчетов по прямоугольнику (квадрату)
+	@Override
 	public void menu() {
 		System.out.print(
 			"\n" +

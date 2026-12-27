@@ -4,9 +4,10 @@ package main.views;
 /* Класс AppMenu реализует CLI-интерфейс приложения. 
  */
 
-public class AppMenu {
+public class AppMenu implements View {
 	
 	// Главное меню приложения
+	@Override
 	public void menu() {
 		System.out.print(
 			"\n" +

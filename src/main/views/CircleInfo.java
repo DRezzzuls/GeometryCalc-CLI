@@ -5,9 +5,10 @@ package main.views;
  * по расчитанным параметрам окружностей.
  */
 
-public class CircleInfo {
+public class CircleInfo implements View {
 	
 	// Вывод меню доступных расчетов по окружности
+	@Override
 	public void menu() {
 		System.out.print(
 			"\n" +
